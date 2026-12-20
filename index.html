@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "257", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "258", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -12277,7 +12277,21 @@ function APP(DATA, FIRST) {
       pop = document.createElement("div");
       pop.className = "grid" + (inp.dataset.k === "p" ? " gwho" : "");
       const r = DR[where(inp)[0]], am = inp.dataset.k === "sa" ? r?.sp?.rows[+inp.dataset.j]?.m || 0 : r?.m, sign = r && am ? r.ty === "deposit" || r.ty === "transfer" && inp.dataset.k === "b" || r.ty === "release" ? 1 : -1 : 0;
-      pop.innerHTML = gridHTML(list, inp, { on: popI, ttl: gk, bl: (o) => sign && o.id && ACC[o.id] && C.bal[o.id] != null && !/^↳/.test(o.r || "") ? `${fmt(C.bal[o.id])} ← ${fmt(C.bal[o.id] + sign * am)}` : esc(o.r || "") });
+      pop.innerHTML = gridHTML(list, inp, { on: popI, ttl: gk, bl: (o) => {
+        if (!(sign && o.id && ACC[o.id] && C.bal[o.id] != null && !/^↳/.test(o.r || ""))) return esc(o.r || "");
+        try {
+          const ri = where(inp)[0], k = inp.dataset.k;
+          let r22;
+          if (k === "sa") {
+            const j = +inp.dataset.j;
+            r22 = { ...r, sp: { ...r.sp, rows: r.sp.rows.map((x, jj) => jj === j ? { ...x, a: o.id } : x) } };
+          } else r22 = { ...r, [k]: o.id };
+          const b0 = drBefore(ri, o.id), b1 = b0 + drDelta(r22, o.id);
+          return `${fmt(b0)} ← ${b1 < 0 ? `<span class="neg">${fmt(b1)}</span>` : fmt(b1)}`;
+        } catch (e) {
+          return `${fmt(C.bal[o.id])} ← ${fmt(C.bal[o.id] + sign * am)}`;
+        }
+      } });
       pop.onmousedown = (e) => {
         e.preventDefault();
         const st = e.target.closest("[data-star]");
@@ -14573,9 +14587,14 @@ function APP(DATA, FIRST) {
     if (r.ty === "transfer") return (drP(r.a) === k ? -(m + f) : 0) + (drP(r.b) === k ? m : 0);
     return drP(r.a) === k ? r.ty === "deposit" ? m : -(m + f) : 0;
   }
+  function drEd(k) {
+    if (typeof editId === "undefined" || !editId) return 0;
+    const t = TX.find((x) => x.id === editId);
+    return t ? drDelta(t, k) : 0;
+  }
   function drBefore(ri, k) {
     k = drP(k);
-    let b = C.bal[k] || 0;
+    let b = (C.bal[k] || 0) - drEd(k);
     for (let j = 0; j < ri; j++) b += drDelta(DR[j], k);
     return b;
   }
@@ -14600,7 +14619,7 @@ function APP(DATA, FIRST) {
     const n = DR.length;
     const it = L.map((k) => {
       const b = C.bal[k] || 0;
-      let d = 0;
+      let d = -drEd(k);
       for (let j = 0; j < n; j++) d += drDelta(DR[j], k);
       const af = b + d;
       if (!Math.round(b) && !Math.round(d)) return "";
@@ -26464,6 +26483,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "258": ["🏦 قايمة «اختار البنك»: الرقم اللي جنب كل بنك (معاه ← هيبقى) بقى بيحسب السطور اللي فوق اللي لسه ما اتحفظتش والعمولة · زي اللي مكتوب تحت الخانة بالظبط", "✏️ وانت بتعدّل حركة: «معاه ← هيبقى» وأرصدة البنوك تحت ما بقوش بيحسبوا الحركة مرتين (كان بينقص المبلغ مرة زيادة)"],
     "257": ["🕘 نسخة احتياطية لوحدها كل يوم على النت (آخر 7 أيام + نسخة من كل أسبوع لآخر 4 أسابيع) · ترجعها من «محفوظ على النت»", "💾 على اللاب: النسخة على D: وجوجل درايف رجعت تتعمل لوحدها زي الأول", "🖥 البرنامج بيفتح بعرض الشاشة كلها على اللاب"],
     "256": ["💾 «نزّل نسخة احتياطية» من قايمة «محفوظ على النت» بقى شغال وبينزّل ملف النسخة"],
     "255": ["🔑 شاشة كلمة السر على التليفون: الخانات طلعت فوق، والكيبورد ما بقاش بيغطّيها"],
