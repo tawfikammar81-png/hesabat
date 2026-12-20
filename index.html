@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=c8a0378a"></script><script src="web.js?v=c8a0378a"></script><script>window.__HBVER = { n: "256", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "257", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -1871,7 +1871,7 @@ tbody.vdz .vdh td,tr.vdz.vdh td{background:light-dark(#fdecea,#3a1a1a);color:var
 :root:root:root #ksv table.ksx>tbody>tr>td{padding-block:4px!important;border-top:0!important;border-bottom:1px solid var(--line)!important;border-inline-start:1px solid var(--line)!important;border-inline-end:0!important;border-radius:0!important;background-image:none!important;box-shadow:none!important;vertical-align:middle}
 :root:root:root #ksv table.ksx>tbody>tr>td:first-child{border-inline-start:0!important}
 :root:root:root #ksv table.ksx>thead>tr>th:not(:first-child){border-inline-start:1px solid color-mix(in srgb,#fff 18%,transparent)}
-</style>
+.bklist{display:flex;flex-direction:column;gap:6px;max-height:min(52vh,420px);overflow:auto;margin:6px 0 4px}.bkrow{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center!important;text-align:start;gap:2px;width:100%;box-sizing:border-box;height:auto!important;min-height:56px;line-height:1.45!important;white-space:normal!important;padding:8px 14px!important;flex:none!important;border-radius:14px!important}.clacts{display:flex!important;flex-direction:column!important;align-items:stretch!important}.clacts .btn{width:100%!important;box-sizing:border-box;margin:0!important;height:auto!important;min-height:44px;white-space:normal!important;line-height:1.4!important;padding:7px 14px!important;border-radius:14px!important}.clacts .btn small{display:block;font-weight:700;opacity:.8}.bkrow small{font-weight:700;opacity:.8}</style>
 <style>/* ===== 📱 248: شاشة الآيفون ===== */
 @media (max-width:760px){#pwGate{overflow-y:auto;place-items:start center;padding:70px 0 28px}.pwbox{padding:26px 18px 22px!important}}
 #ph{display:none}
@@ -2185,6 +2185,8 @@ html.phone{min-width:0!important;overflow:hidden!important}html.phone body{min-w
 }
 const HB = (() => {
   const PREVIEW = window.top !== window.self || !!window.__HB_WEB;
+  const WEBD = PREVIEW && !!window.__HB_WEB && typeof window.showDirectoryPicker === "function" && !/iPhone|iPad|Android/i.test(navigator.userAgent);
+  let WLJ = "";
   const PHDB = "hesabat-bank-web2";
   let PHAT = 0;
   const phOpen = () => new Promise((res, rej) => {
@@ -2912,11 +2914,11 @@ const HB = (() => {
     return [`☁️ محفوظ على النت ✓${w ? " · " + w : ""}`, false, `كل حاجة محفوظة على النت، واللاب والتليفون نفس الأرقام.
 آخر تعديل: ${w || "—"}${CL.remDev && CL.remDev !== CL.dev ? " (من الجهاز التاني)" : ""}
 
-دوس: نزّل نسخة احتياطية · ارفع نسخة`];
+دوس: النسخ اللي على النت · نزّل نسخة · ارفع نسخة`];
   }
   function clMenu() {
     const [t] = clBadge();
-    const d = dlg(`<h3>☁️ الأرقام على النت</h3><p>${t}</p><p>اللاب والتليفون بيفتحوا على نفس الأرقام. أي حاجة تتسجّل في واحد بتظهر في التاني لوحدها.</p><div class="acts clacts"><button class="btn" data-c="dl">💾 نزّل نسخة احتياطية على الجهاز ده</button><button class="btn gh" data-c="up">☁️ ارفع نسخة (بتبدّل اللي على النت)</button><button class="btn gh" data-c="x">تمام</button></div>`);
+    const d = dlg(`<h3>☁️ الأرقام على النت</h3><p>${t}</p><p>اللاب والتليفون بيفتحوا على نفس الأرقام. أي حاجة تتسجّل في واحد بتظهر في التاني لوحدها.</p><div class="acts clacts"><button class="btn" data-c="bk">🕘 النسخ اللي على النت · رجّع يوم فات</button>${WEBD ? (DIR ? `<button class="btn gh" data-c="now">💾 خد نسخة على ${bkEsc(DIR.name)} دلوقتي <small>${ago(bkAt)}</small></button>` : `<button class="btn gh" data-c="pick">📁 اختار فولدر النسخ على اللاب (D:)</button>`) + `<button class="btn gh" data-c="pick2">🌐 ${DIR2 ? "غيّر" : "اختار"} فولدر جوجل درايف <small>${DIR2 ? bkEsc(DIR2.name) + (ok2 ? " · آخر نسخة" : " · ⚠️ دوس سماح") : "نسخة تانية بتترفع لوحدها"}</small></button>` : ""}<button class="btn gh" data-c="dl">⬇ نزّل نسخة في التنزيلات</button><button class="btn gh" data-c="up">☁️ ارفع نسخة من ملف (بتبدّل اللي على النت)</button><button class="btn gh" data-c="x">تمام</button></div>`);
     d.onclick = (e) => {
       const b = e.target.closest("[data-c]");
       if (!b) return;
@@ -2928,8 +2930,171 @@ const HB = (() => {
         } catch (x) {
         }
       } else if (c === "up") restoreAsk();
+      else if (c === "bk") bkOpen();
+      else if (c === "now" || c === "pick" || c === "pick2") window.hbAct(c);
     };
   }
+  const BKC = 6e4;
+  let BKD = "", BKB = false;
+  const bkEsc = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const bkApi = () => CL.db && CL.db.bk && CL.uid ? CL.db.bk(CL.uid) : null;
+  const bkDay = (t) => {
+    const d = new Date(t), p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  };
+  function bkKeep(L, now) {
+    const day2 = 864e5, D0 = new Date(now);
+    D0.setHours(0, 0, 0, 0);
+    const t0 = D0.getTime(), keep = /* @__PURE__ */ new Set(), wk = {};
+    for (const x of [...L].sort((a, b) => b.at - a.at)) {
+      const age = (t0 - new Date(new Date(x.at).setHours(0, 0, 0, 0)).getTime()) / day2;
+      if (age < 7) {
+        keep.add(x.id);
+        continue;
+      }
+      if (age >= 7 + 28) continue;
+      const w = Math.floor((age - 7) / 7);
+      if (!wk[w]) {
+        wk[w] = 1;
+        keep.add(x.id);
+      }
+    }
+    return keep;
+  }
+  async function bkTake(id, why) {
+    const B = bkApi();
+    if (!B || !snapFn) return false;
+    const S = clSnap(snapFn()), J = clJ(S), ch = [];
+    let s = 0;
+    while (s < J.length) {
+      let e = Math.min(J.length, s + BKC);
+      const c = J.charCodeAt(e - 1);
+      if (e < J.length && c >= 55296 && c <= 56319) e--;
+      ch.push(J.slice(s, e));
+      s = e;
+    }
+    const tx = S.tx || [], it = { id, at: Date.now(), n: tx.length, last: tx.reduce((m, t) => t && t.d > m ? t.d : m, ""), k: ch.length, why: why || "", dev: CL.dev };
+    let L = await B.idx();
+    const old = L.find((x) => x.id === id);
+    for (let i = 0; i < ch.length; i++) await B.putC(id, i, ch[i]);
+    if (old) for (let i = ch.length; i < (old.k || 0); i++) {
+      try {
+        await B.delC(id, i);
+      } catch (e) {
+      }
+    }
+    L = (await B.idx()).filter((x) => x.id !== id);
+    L.push(it);
+    const keep = bkKeep(L, Date.now()), gone = L.filter((x) => !keep.has(x.id));
+    L = L.filter((x) => keep.has(x.id));
+    await B.setIdx(L);
+    for (const g of gone) for (let i = 0; i < (g.k || 0); i++) {
+      try {
+        await B.delC(g.id, i);
+      } catch (e) {
+      }
+    }
+    return it;
+  }
+  async function bkLoad(it) {
+    const B = bkApi();
+    let J = "";
+    for (let i = 0; i < it.k; i++) {
+      const j = await B.getC(it.id, i);
+      if (j == null) throw { code: "partial" };
+      J += j;
+    }
+    const D = JSON.parse(J);
+    if (!D || !Array.isArray(D.tx)) throw { code: "partial" };
+    return D;
+  }
+  async function bkAuto() {
+    if (BKB || !PREVIEW || !CL.on || CL.empty || CL.dirty || CL.off || CL.st !== "ok" || !Object.keys(CL.base || {}).length || !snapFn || !bkApi()) return;
+    const id = "d-" + bkDay(Date.now());
+    if (BKD === id) return;
+    BKB = true;
+    try {
+      const L = await bkApi().idx();
+      if (!L.some((x) => x.id === id)) await bkTake(id, "");
+      BKD = id;
+    } catch (e) {
+      console.warn("bk auto", e);
+    } finally {
+      BKB = false;
+    }
+  }
+  setTimeout(bkAuto, 2e4);
+  setInterval(bkAuto, 6e4);
+  const bkDays = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
+  const bkWhen = (at) => {
+    const d = new Date(at), p = (n) => String(n).padStart(2, "0");
+    let h = d.getHours(), am = h < 12 ? "ص" : "م";
+    h = h % 12 || 12;
+    return `${bkDays[d.getDay()]} ${p(d.getDate())}/${p(d.getMonth() + 1)} · الساعة ${h}:${p(d.getMinutes())} ${am}`;
+  };
+  async function bkOpen() {
+    const d = dlg(`<h3>🕘 النسخ اللي على النت</h3><p>⏳ بيجيب النسخ…</p><div class="acts"><button class="btn gh" data-b="x">قفل</button></div>`);
+    d.onclick = (e) => {
+      if (e.target.closest("[data-b=x]")) d.remove();
+    };
+    let L = [];
+    try {
+      if (!bkApi()) throw { code: "off" };
+      L = (await bkApi().idx()).sort((a, b) => b.at - a.at);
+    } catch (e) {
+      d.querySelector("p").textContent = "⚠️ مش قادر يوصل للنت دلوقتي · جرّب تاني لما النت يرجع";
+      return;
+    }
+    const row = (x) => `<button class="btn gh bkrow" data-id="${bkEsc(x.id)}"><b>${bkWhen(x.at)}</b><small>${x.n} حركة · آخر حركة ${x.last ? x.last.split("-").reverse().slice(0, 2).join("/") : "—"}${x.why ? " · " + bkEsc(x.why) : ""}</small></button>`;
+    d.querySelector(".bx").innerHTML = `<h3>🕘 النسخ اللي على النت</h3><p>البرنامج بياخد نسخة لوحده كل يوم. بيفضل: <b>آخر 7 أيام</b> + <b>نسخة من كل أسبوع لآخر 4 أسابيع</b>، والأقدم بيتمسح لوحده.</p>${L.length ? `<div class="bklist">${L.map(row).join("")}</div>` : "<p>لسه مفيش نسخ · أول نسخة بتتاخد لوحدها النهارده.</p>"}<div class="acts"><button class="btn gh" data-b="x">قفل</button></div>`;
+    d.onclick = async (e) => {
+      if (e.target.closest("[data-b=x]")) {
+        d.remove();
+        return;
+      }
+      const b = e.target.closest(".bkrow");
+      if (!b) return;
+      const it = L.find((x) => x.id === b.dataset.id);
+      if (!it) return;
+      d.remove();
+      bkAsk(it);
+    };
+  }
+  function bkAsk(it) {
+    const cur = snapFn(), d = dlg(`<h3>🕘 ترجع نسخة ${bkWhen(it.at)}؟</h3><p>فيها ${it.n} حركة · آخر حركة يوم ${it.last ? it.last.split("-").reverse().join("/") : "—"}<br>دلوقتي في البرنامج ${(cur.tx || []).length} حركة.</p><p class="clwarn">⚠️ <b>الأرقام اللي على اللاب والتليفون هتبقى زي النسخة دي.</b> وقبل ما ترجع، البرنامج بياخد نسخة من اللي موجود دلوقتي، فتقدر ترجعله من نفس القايمة.</p><p class="clprog" hidden></p><div class="acts"><button class="btn gh">لأ</button><button class="btn">🕘 رجّعها</button></div>`);
+    const [no, yes] = d.querySelectorAll(".acts button");
+    no.onclick = () => d.remove();
+    no.focus();
+    yes.onclick = async () => {
+      yes.disabled = no.disabled = true;
+      const pg = d.querySelector(".clprog");
+      pg.hidden = false;
+      try {
+        pg.textContent = "⏳ بيجيب النسخة…";
+        const D = await bkLoad(it);
+        pg.textContent = "⏳ بياخد نسخة من اللي موجود دلوقتي…";
+        await bkTake("r-" + Date.now(), "قبل ما ترجّع نسخة قديمة");
+        D.ver = SEED.ver;
+        await clUpload(D, (k, t) => {
+          pg.textContent = `⏳ بيرجّع ${k} من ${t}… ما تقفلش الصفحة`;
+        });
+        pg.textContent = "✓ رجعت · بيفتح عليها";
+        try {
+          window.__hbSaveView && window.__hbSaveView("up");
+        } catch (e) {
+        }
+        setTimeout(() => location.reload(), 600);
+      } catch (e) {
+        console.error(e);
+        pg.textContent = "⚠️ ما رجعتش (" + (e && e.code || "مشكلة") + ") · أرقامك زي ما هي · جرّب تاني";
+        yes.disabled = no.disabled = false;
+      }
+    };
+  }
+  window.__hbBk = { take: (id, w) => bkTake(id, w), list: () => bkApi().idx(), auto: () => {
+    BKD = "";
+    return bkAuto();
+  }, keep: bkKeep };
   async function clUpload(D, prog) {
     if (!CL.db) throw { code: "nodb" };
     await clLease();
@@ -3001,6 +3166,13 @@ const HB = (() => {
     let t, bad = true, tip;
     if (PREVIEW && CL.on) {
       [t, bad, tip] = clBadge();
+      if (WEBD && !CL.empty) {
+        if (!DIR) t += " · 💾 اختار فولدر النسخ";
+        else if (dirLost || !dirOK) {
+          t += " · ⚠️ نسخة D: واقفة";
+          bad = true;
+        }
+      }
     } else if (PREVIEW) {
       if (PHAT) {
         t = "📱 للفرجة · أرقام " + phWhen(PHAT);
@@ -3401,6 +3573,13 @@ ${DIR2 ? "🌐 جوجل درايف: " + DIR2.name + (ok2 ? " · آخر نسخة 
       } catch (e) {
         console.warn(e);
       }
+      if (WEBD && CL.on && !CL.empty && CL.lastJ && CL.lastJ !== WLJ) {
+        if (WLJ) {
+          dirty = true;
+          chg = Date.now();
+        }
+        WLJ = CL.lastJ;
+      }
       return;
     }
     if (!db || !snapFn) return;
@@ -3436,6 +3615,22 @@ ${DIR2 ? "🌐 جوجل درايف: " + DIR2.name + (ok2 ? " · آخر نسخة 
     /* بيرجّع البيانات المحفوظة (لو فيه) قبل ما البرنامج يفتح */
     async boot() {
       if (PREVIEW) {
+        if (WEBD) {
+          try {
+            db = await open();
+            DIR = await get("meta", "dir") || null;
+            bkAt = await get("meta", "bkAt") || 0;
+            await perm(false);
+            try {
+              DIR2 = await get("meta", "dir2") || null;
+              await perm2(false);
+            } catch (e) {
+            }
+          } catch (e) {
+            console.warn(e);
+            db = null;
+          }
+        }
         let c = null;
         try {
           c = await clBoot();
@@ -3498,13 +3693,16 @@ ${DIR2 ? "🌐 جوجل درايف: " + DIR2.name + (ok2 ? " · آخر نسخة 
       };
       badge();
       if (!PREVIEW && db && !bkAt && DIR && dirOK) backup();
+      if (WEBD && db && DIR && dirOK && !CL.empty && Date.now() - bkAt > 20 * 36e5) setTimeout(() => {
+        if (!CL.empty) backup();
+      }, 6e3);
       if (!PREVIEW && DIR && dirOK) setTimeout(() => {
         try {
           window.hbImgRs && window.hbImgRs(DIR);
         } catch (e) {
         }
       }, 4e3);
-      if (!PREVIEW && db && DIR && !dirOK) {
+      if ((!PREVIEW || WEBD) && db && DIR && !dirOK) {
         const ask = async () => {
           if (document.getElementById("pwGate")) return;
           removeEventListener("pointerdown", ask, true);
@@ -26266,6 +26464,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "257": ["🕘 نسخة احتياطية لوحدها كل يوم على النت (آخر 7 أيام + نسخة من كل أسبوع لآخر 4 أسابيع) · ترجعها من «محفوظ على النت»", "💾 على اللاب: النسخة على D: وجوجل درايف رجعت تتعمل لوحدها زي الأول", "🖥 البرنامج بيفتح بعرض الشاشة كلها على اللاب"],
     "256": ["💾 «نزّل نسخة احتياطية» من قايمة «محفوظ على النت» بقى شغال وبينزّل ملف النسخة"],
     "255": ["🔑 شاشة كلمة السر على التليفون: الخانات طلعت فوق، والكيبورد ما بقاش بيغطّيها"],
     "254": ["🤝 المطابقة مع مصطفى من التليفون: دايرة ✓ جنب كل حركة، وتحت «راجعت كام من كام» وزرار «سجّل المطابقة» بنفس شباك اللاب"],

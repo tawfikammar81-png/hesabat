@@ -30,8 +30,16 @@
         try{return await F.runTransaction(fs,async t=>{const s=await t.get(leaseRef),now=Date.now(),d=s.exists()?s.data():null;
           if(!d||!d.exp||d.exp<now||d.holder===holder){const exp=now+(ttlMs||12000);t.set(leaseRef,{holder,exp});return{acquired:true,expiresAt:new Date(exp).toISOString()};}
           return{acquired:false,expiresAt:new Date(d.exp).toISOString()};});}catch(e){throw err(e);}}};}
+  /* 257: النسخ التلقائية على النت · users/<uid>/bk · مستند «i» فيه قايمة النسخ · وكل نسخة متقسمة أجزاء «<id>.<n>» */
+  const bkApi=uid=>{const col=F.collection(F.doc(fs,"users",uid),"bk"),D=id=>F.doc(col,id),w=async f=>{net();try{return await f();}catch(e){throw err(e);}};
+    return{idx:()=>w(async()=>{const s=await F.getDocFromServer(D("i"));return s.exists()?(s.data().L||[]):[];}),
+      setIdx:L=>w(()=>F.setDoc(D("i"),{L})),
+      putC:(id,i,j)=>w(()=>F.setDoc(D(id+"."+i),{j})),
+      getC:(id,i)=>w(async()=>{const s=await F.getDocFromServer(D(id+"."+i));return s.exists()?s.data().j:null;}),
+      delC:(id,i)=>w(()=>F.deleteDoc(D(id+"."+i)))};};
   const db={doc(path){const m=/^data\/users\/([^/]+)\/hb$/.exec(path);if(!m)throw{code:"invalid_argument"};
-    return mkDoc(F.doc(fs,"users",m[1],"hb","main"),F.doc(fs,"users",m[1],"hb","lease"));}};
+    return mkDoc(F.doc(fs,"users",m[1],"hb","main"),F.doc(fs,"users",m[1],"hb","lease"));},
+    bk:uid=>bkApi(uid)};
   window.claude={async use(name){
     if(name==="db"){const u=await uReady;if(!u)throw{code:"noauth"};return db;}
     if(name==="user"){const u=await uReady;if(!u)throw{code:"noauth"};return{id:async()=>u.uid,email:u.email};}
@@ -75,6 +83,10 @@ body:has(#fbGate) #pwGate{display:none!important}`;
   /* النسخ واللصق في شاشة الدخول: البرنامج قافل كليك يمين في كل حتة، هنا بس بنسمح بيه */
   addEventListener("contextmenu",e=>{if(e.target&&e.target.closest&&e.target.closest("#fbGate"))e.stopImmediatePropagation();},true);
   uReady.then(u=>{if(!u){if(document.body)gate();else addEventListener("DOMContentLoaded",gate);}});
+  /* 257: على اللاب · البرنامج المتسطّب بيفتح بعرض الشاشة كلها */
+  try{const app=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: window-controls-overlay)").matches,ph=/iPhone|iPad|Android/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<700;
+    const full=()=>{const W=screen.availWidth,H=screen.availHeight;if(outerWidth<W-24||outerHeight<H-24){try{moveTo(screen.availLeft||0,screen.availTop||0);resizeTo(W,H);}catch(e){}}};
+    if(app&&!ph){full();addEventListener("load",()=>setTimeout(full,150));}}catch(e){}
   /* البرنامج يتسطّب ويفتح من غير نت */
   if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
 })();
