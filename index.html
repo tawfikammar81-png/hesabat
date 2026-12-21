@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "262", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "263", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -18873,7 +18873,11 @@ ${xo}
         const S2 = mtBkSt(), z = mzCalc(), st = (o, t) => `<span class="mtst${o ? " ok" : ""}">${o ? "✓" : "○"} ${t}</span>`, b = D.querySelector("#sdAll");
         bx.innerHTML = `<div class="mtsteps">${st(S2.ok, `① أرصدة البنوك ${S2.typed}/${S2.n}`)}${st(z.ok, "② حساب مصطفى مطابق مع البنوك")}</div>
       <table class="kst mtbkt"><thead><tr><th>🏦 البنك</th><th class="num">في البرنامج</th><th class="num">على الموبايل دلوقتي</th><th></th></tr></thead><tbody>${S2.R.map((x) => `<tr class="${x.d ? "bad" : x.v != null ? "ok" : ""}"><td>${bic(x.k)}${esc(ACC[x.k].n)}</td><td class="num"><b class="n">${fmt(C.bal[x.k] || 0)}</b></td><td class="num"><input class="mtbki" data-mtbk="${esc(x.k)}" inputmode="decimal" autocomplete="off" placeholder="اكتب الرصيد" value="${x.v != null ? esc(String(x.v)) : ""}"></td><td>${x.v == null ? `<span class="mut">اكتبه</span>` : x.d ? `<button type="button" class="chip mtbkgo" data-mtbkgo="${esc(x.k)}">⚠️ فرق ${fmt(Math.abs(x.d))} · ظبّطه ←</button>` : `<b class="ok">✓</b>`}</td></tr>`).join("")}</tbody></table><p class="hint2">نفس خانات صفحة البنوك: اللي تكتبه هنا بيظهر هناك والعكس.</p>`;
-        const need = !S2.ok ? S2.miss.length ? `⚠️ اكتب رصيد ${ACC[S2.miss[0].k].n}` : `⚠️ ${ACC[S2.bad[0].k].n} فيه فرق ${fmt(Math.abs(S2.bad[0].d))}` : !z.ok ? "⚠️ حساب مصطفى مش مطابق مع البنوك" : "";
+        const need = !S2.ok ? S2.miss.length ? `⚠️ اكتب رصيد ${ACC[S2.miss[0].k].n}` : S2.bad.length ? `⚠️ ${ACC[S2.bad[0].k].n} فيه فرق ${fmt(Math.abs(S2.bad[0].d))}` : "" : !z.ok ? "⚠️ حساب مصطفى مش مطابق مع البنوك" : "";
+        if (S2.zero) {
+          const tb = bx.querySelector("tbody");
+          if (tb) tb.innerHTML = `<tr class="ok"><td colspan="4">✅ كل بنوك الشغل رصيدها 0 · مفيش بنك محتاج تكتبه</td></tr>`;
+        }
         if (b) {
           b.textContent = need || "✅ اقفل مع مصطفى والبنوك";
           b.className = "btn " + (need ? "gold mtneed" : "grn");
@@ -18924,7 +18928,7 @@ ${xo}
       okAll = () => {
         const b = D.querySelector("#sdAll"), S2 = mtBkSt();
         if (b.dataset.need) {
-          if (!S2.ok) {
+          if (!S2.ok && (S2.miss.length || S2.bad.length)) {
             const x = S2.miss[0] || S2.bad[0], e = bx.querySelector(S2.miss.length ? `[data-mtbk="${x.k}"]` : `[data-mtbkgo="${x.k}"]`);
             if (e) {
               e.scrollIntoView({ block: "center" });
@@ -19538,13 +19542,13 @@ ${xo}
       const v = BKIN[k], d = v == null ? null : Math.round(v - (C.bal[k] || 0));
       return { k, v, d };
     });
-    return { R: R2, n: R2.length, typed: R2.filter((x) => x.v != null).length, bad: R2.filter((x) => x.d), miss: R2.filter((x) => x.v == null), ok: R2.length > 0 && R2.every((x) => x.v != null && !x.d) };
+    return { R: R2, n: R2.length, typed: R2.filter((x) => x.v != null).length, bad: R2.filter((x) => x.d), miss: R2.filter((x) => x.v == null), ok: R2.every((x) => x.v != null && !x.d), zero: !R2.length };
   }
   function mtBkHtml(M, z) {
     const S = mtBkSt(), ag = !isNaN(M.ag), st = (ok, t) => `<span class="mtst${ok ? " ok" : ""}">${ok ? "✓" : "○"} ${t}</span>`;
     return `<div class="mtbk"><div class="mtsteps">${st(S.ok, `① البنوك ${S.typed}/${S.n}`)}${st(z.ok, "② حساب مصطفى مطابق مع البنوك")}${st(ag, "③ وصلنا على")}</div>
    <table class="kst mtbkt"><thead><tr><th>🏦 البنك</th><th class="num">في البرنامج</th><th class="num">على الموبايل دلوقتي</th><th></th></tr></thead><tbody>
-   ${S.R.map((x) => `<tr class="${x.d ? "bad" : x.v != null ? "ok" : ""}"><td>${bic(x.k)}${esc(ACC[x.k].n)}</td><td class="num"><b class="n">${fmt(C.bal[x.k] || 0)}</b></td><td class="num"><input class="mtin mtbki" data-mtbk="${esc(x.k)}" inputmode="decimal" autocomplete="off" placeholder="اكتب الرصيد" value="${x.v != null ? esc(String(x.v)) : ""}"></td><td>${x.v == null ? `<span class="mut">اكتبه من الموبايل</span>` : x.d ? `<button type="button" class="chip mtbkgo" data-mtbkgo="${esc(x.k)}">⚠️ فرق ${fmt(Math.abs(x.d))} · ظبّطه في صفحة البنوك ←</button>` : `<b class="ok">✓ مطابق</b>`}</td></tr>`).join("")}
+   ${S.zero ? `<tr class="ok"><td colspan="4">✅ كل بنوك الشغل رصيدها 0 · مفيش بنك محتاج تكتبه</td></tr>` : ""}${S.R.map((x) => `<tr class="${x.d ? "bad" : x.v != null ? "ok" : ""}"><td>${bic(x.k)}${esc(ACC[x.k].n)}</td><td class="num"><b class="n">${fmt(C.bal[x.k] || 0)}</b></td><td class="num"><input class="mtin mtbki" data-mtbk="${esc(x.k)}" inputmode="decimal" autocomplete="off" placeholder="اكتب الرصيد" value="${x.v != null ? esc(String(x.v)) : ""}"></td><td>${x.v == null ? `<span class="mut">اكتبه من الموبايل</span>` : x.d ? `<button type="button" class="chip mtbkgo" data-mtbkgo="${esc(x.k)}">⚠️ فرق ${fmt(Math.abs(x.d))} · ظبّطه في صفحة البنوك ←</button>` : `<b class="ok">✓ مطابق</b>`}</td></tr>`).join("")}
    </tbody></table><p class="hint2">نفس خانات صفحة البنوك: اللي تكتبه هنا بيظهر هناك والعكس.</p></div>`;
   }
   function mtBkBtn(M, z) {
@@ -26510,6 +26514,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "263": ["🤝 المطابقة مع مصطفى لما كل بنوك الشغل رصيدها 0 (سحب كل فلوسه) بقت بتتحفظ عادي · كانت بتقف ومش بتحفظ"],
     "262": ["📈 كشف الأرباح بقى: كل ربح بتاريخه ومبلغه · وجنبه «راح فين» (اتحوّل لرأس المال · اتاخد في بنك كذا · لسه عند مصطفى) · وإجمالي الأرباح كلها تحت", "💰 استلام أرباح من غير ما تكون مسجّل إثبات أرباح قبلها = بيتحسب أرباح اتاخدت على طول (مش سالب)"],
     "261": ["📈 كشف الأرباح والملخص بقوا بيحسبوا الأرباح الباقية زي «رأس المال» بالظبط: الأرباح اللي اتحوّلت لرأس المال بتظهر سطر «🔁 اتحوّل لرأس المال» وبتتخصم", "📅 سطر الشهر في كشف الأرباح التفصيلي بقى اسم الشهر بس (من غير مجموع بيبان كأنه حركة)"],
     "260": ["🌐 في قايمة «محفوظ على النت»: زرار «افتح فولدر النسخ على جوجل درايف» بيوديك للفولدر على طول"],
