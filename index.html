@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "258", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "259", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -2511,6 +2511,20 @@ const HB = (() => {
       cache = await phGet("cloud");
     } catch (e) {
     }
+    if (window.__HB_WEB && cache && cache.data && cache.uid && cache.base && Object.keys(cache.base).length && !(cache.fresh && Date.now() - cache.at < 9e4)) {
+      CL.on = true;
+      CL.off = true;
+      CL.conn = true;
+      CL.uid = cache.uid;
+      CL.base = cache.base;
+      CL.bh = cache.bh || {};
+      CL.dirty = !!cache.dirty;
+      clStat("off");
+      setTimeout(clRetry, 300);
+      const d = cache.data;
+      d.ver = SEED.ver;
+      return d;
+    }
     let db2 = null, uid = "";
     try {
       const cu = window.claude && window.claude.use;
@@ -2762,16 +2776,26 @@ const HB = (() => {
           const us = await clT(window.claude.use("user"), 6e3);
           const uid = us ? await clT(us.id(), 6e3) : "";
           if (db2 && uid) {
+            if (CL.uid && CL.uid !== uid) {
+              location.reload();
+              return;
+            }
+            const meta = db2.doc("data/users/" + uid + "/hb");
+            const m = await clT(meta.get(), 15e3);
             CL.db = db2;
             CL.uid = uid;
-            CL.meta = db2.doc("data/users/" + uid + "/hb");
+            CL.meta = meta;
             CL.pc = CL.meta.collection("p");
             CL.off = false;
-            const m = await clW(() => CL.meta.get());
+            CL.conn = false;
             if (m.exists && m.data() && m.data().h) {
-              CL.pend = m.data();
               CL.empty = false;
-              await clPull();
+              CL.remAt = m.data().at || CL.remAt || 0;
+              CL.remDev = m.data().dev || "";
+              if (clJ(m.data().h) !== clJ(CL.bh)) {
+                CL.pend = m.data();
+                await clPull();
+              }
             }
             clSub();
             if (CL.dirty) clSoon(500);
@@ -2780,6 +2804,8 @@ const HB = (() => {
           }
         } catch (e) {
         }
+        CL.conn = false;
+        clStat("off");
         setTimeout(clRetry, 2e4);
       })();
       return;
@@ -2796,6 +2822,8 @@ const HB = (() => {
           } else clStat("ok");
           clSub();
         } catch (e) {
+          CL.conn = false;
+          clStat("off");
           setTimeout(clRetry, 2e4);
         }
       })();
@@ -2909,6 +2937,7 @@ const HB = (() => {
     const w = CL.remAt ? phWhen(CL.remAt) : "";
     if (CL.empty) return ["☁️ أرقامك لسه ما اترفعتش · دوس هنا وارفعها", true, "البرنامج بقى بيحفظ على النت عشان اللاب والتليفون يبقوا نفس الأرقام.\nدوس هنا واختار آخر نسخة من فولدر النسخ (D:) عشان ترفعها أول مرة."];
     if (CL.st === "full") return ["⛔ مساحة النت خلصت · كلّمني", true, "المخزن اللي على النت اتملى. التعديلات محفوظة على الجهاز ده بس."];
+    if (CL.st === "off" && CL.conn) return ["⏳ بيتوصل بالنت…", false, "البرنامج فتح على الأرقام اللي على الجهاز ده، وبيتأكد من النت لوحده."];
     if (CL.st === "off") return [CL.dirty ? "⚠️ مش متوصل · تعديلاتك محفوظة هنا وهتترفع لوحدها" : "⚠️ مش متوصل بالنت · الأرقام لحد آخر مرة", true, "النت مقطوع أو المخزن مش بيرد.\nاللي بتسجله بيتحفظ على الجهاز ده، وأول ما النت يرجع بيترفع لوحده ويوصل للجهاز التاني."];
     if (CL.st === "up" || CL.st === "wait") return ["⏳ بيترفع على النت…", false, "بيحفظ آخر تعديل على النت."];
     return [`☁️ محفوظ على النت ✓${w ? " · " + w : ""}`, false, `كل حاجة محفوظة على النت، واللاب والتليفون نفس الأرقام.
@@ -26483,6 +26512,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "259": ["📶 البرنامج بقى يفتح على طول من غير نت (أو والنت ضعيف) على الأرقام اللي على الجهاز · وأول ما النت يرجع بيكمل المزامنة لوحده"],
     "258": ["🏦 قايمة «اختار البنك»: الرقم اللي جنب كل بنك (معاه ← هيبقى) بقى بيحسب السطور اللي فوق اللي لسه ما اتحفظتش والعمولة · زي اللي مكتوب تحت الخانة بالظبط", "✏️ وانت بتعدّل حركة: «معاه ← هيبقى» وأرصدة البنوك تحت ما بقوش بيحسبوا الحركة مرتين (كان بينقص المبلغ مرة زيادة)"],
     "257": ["🕘 نسخة احتياطية لوحدها كل يوم على النت (آخر 7 أيام + نسخة من كل أسبوع لآخر 4 أسابيع) · ترجعها من «محفوظ على النت»", "💾 على اللاب: النسخة على D: وجوجل درايف رجعت تتعمل لوحدها زي الأول", "🖥 البرنامج بيفتح بعرض الشاشة كلها على اللاب"],
     "256": ["💾 «نزّل نسخة احتياطية» من قايمة «محفوظ على النت» بقى شغال وبينزّل ملف النسخة"],
