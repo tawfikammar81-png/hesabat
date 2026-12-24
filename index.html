@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "266", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "267", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -2103,7 +2103,7 @@ html.phone{min-width:0!important;overflow:hidden!important}html.phone body{min-w
     <thead><tr><th class="fit"><button class="hck" id="hCk" title="امسح كل علامات ✓ اللي بعد آخر مطابقة">✓</button></th><th class="fit dtc">التاريخ</th><th>الاسم / البيان</th><th class="fit">النوع</th><th class="fit">البنك</th><th class="fit num">داخل</th><th class="fit num">خارج</th><th class="fit num" id="hRun">مصطفى بعدها</th><th class="fit">أوامر</th></tr></thead>
     <tbody id="tb"></tbody>
   </table></div>
-  <p class="sample">معاينة على نسخة من بياناتك الحقيقية لحد 29/11 الساعة 1:42. أي حاجة تعملها هنا تجربة، ومش بتلمس البرنامج اللي على اللاب.</p>
+  
   <section class="mzv" id="bkv" hidden aria-label="البنوك"></section>
   <section class="mzv" id="ksv" hidden aria-label="كشف حساب"></section>
   <section class="mzv" id="lmv" hidden aria-label="سقف التعامل الشهري"></section>
@@ -11898,12 +11898,11 @@ function APP(DATA, FIRST) {
     $("#toast").style.display = "none";
   };
   function flashAt(id) {
+    const y = scrollY;
     requestAnimationFrame(() => {
       const r = document.querySelector(`tr.mv[data-id="${CSS.escape(id)}"]`);
-      if (r) {
-        r.classList.add("flash");
-        r.scrollIntoView({ block: "center", behavior: "smooth" });
-      }
+      if (r) r.classList.add("flash");
+      if (Math.abs(scrollY - y) > 2) scrollTo(0, y);
     });
   }
   function flash(id) {
@@ -26687,6 +26686,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "267": ["💾 بعد «احفظ» في اليومية الصفحة بتفضل مكانها عند التسجيل · الحركة الجديدة بتنوّر في الجدول تحت", "🧹 اتشال سطر «معاينة على نسخة… تجربة» من آخر الصفحة · البرنامج على أرقامك الحقيقية"],
     "266": ["🤝 ملخص مصطفى بقى فلوس الشغل بس: المعادلة والبنوك ومطابقتها", "🔒 ملخص الخاص فيه كل فلوسك: خزنك + رأس مالك عند مصطفى + أرباحك الباقية + ليّا − عليّا = الصافي · وتفصيل رأس المال والأرباح", "🏷 «شركات (Z)» و«أفراد (Z)» من غير كلمة «زد» · واسم المجموعة بقى لازق في أول بنك فيها", "🧹 «داخل وخارج كل بنك»: اتشال التكرار · سطر «النوع» واحد · و«عرض» فيه الملاحظات والفاضية بس"],
     "265": ["📶 لما النت يرجع وفيه أرقام جديدة: الصفحة بتفضل مكانها ومش بتتهز (كانت بتفتح فوق وبعدين تنط)", "📋 الملخص اتقسم اتنين: «🤝 ملخص مصطفى» و«🔒 ملخص الخاص» · كل واحد لوحده وزرارين فوق تنقل بينهم", "🤝 ملخص مصطفى: أول المدة + داخل − خارج − عمولات = المتاح للشغل · البنوك ومطابقة كل بنك · حساب رأس المال · الأرباح راحت فين", "🔒 ملخص الخاص: خزني + ليّا − عليّا = الصافي · خزنك · حركة المدة · اللي لسه ما اترحّلش"],
     "264": ["⬇️ الترتيب بقى واحد في البرنامج كله: الأقدم فوق في كل التقارير والكشوف والصفحات · زرار الترتيب في أي مكان بيقلب الكل", "📅 «من / لحد» بقوا لازقين في «من تاريخ لتاريخ» على نفس السطر", "🔁 كشف حساب البنوك: زرار «التحويلات» · في «الكل» مخفية (وبتتجمع في سطر واحد) · في بنك واحد ظاهرة · بيفتكر اختيارك", "🏦 لوجو بنك مصر شركات (Z) زي (T) · وأي اسم بنك أو خزنة في أي مكان في البرنامج بياخد لوجوه زي اليومية", "🖨 الطباعة بقت الورق بس من غير خلفية البرنامج", "🔑 بعد القفل بيرجعك لنفس الصفحة اللي كنت عليها"],
