@@ -86,7 +86,8 @@ body:has(#fbGate) #pwGate{display:none!important}`;
   /* 257: على اللاب · البرنامج المتسطّب بيفتح بعرض الشاشة كلها */
   try{const app=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: window-controls-overlay)").matches,ph=/iPhone|iPad|Android/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<700;
     const full=()=>{const W=screen.availWidth,H=screen.availHeight;if(outerWidth<W-24||outerHeight<H-24){try{moveTo(screen.availLeft||0,screen.availTop||0);resizeTo(W,H);}catch(e){}}};
-    if(app&&!ph){full();addEventListener("load",()=>setTimeout(full,150));}}catch(e){}
+    /* 269: إيدج بيرجّع مقاس الشباك القديم بعد ما البرنامج يفتح · فبنكبّره كذا مرة في أول ٣ ثواني بس (بعدها لو إنت صغّرته بإيدك يفضل زي ما إنت عايز) */
+    if(app&&!ph){[0,250,700,1400,2600].forEach(t=>setTimeout(full,t));addEventListener("load",()=>{setTimeout(full,150);setTimeout(full,900);});addEventListener("pageshow",e=>{if(e.persisted)setTimeout(full,100);});}}catch(e){}
   /* البرنامج يتسطّب ويفتح من غير نت */
   if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
 })();
