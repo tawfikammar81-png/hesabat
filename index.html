@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "267", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=7f384127"></script><script src="web.js?v=7f384127"></script><script>window.__HBVER = { n: "268", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -11649,8 +11649,7 @@ function APP(DATA, FIRST) {
       }
     }
     if (h && period === "cut" && !onlyUn && !q && !hideRcv && !hideBook) {
-      const x = stBarRows(9, true);
-      h = ASC ? x + h : h + x;
+      h = ASC ? stBarRows(9, true, "st") + h + stBarRows(9, true, "bar") : h + stBarRows(9, true);
     }
     if (h && !q && !hideBook) {
       const D = v.filter((l) => !l.vir).map((l) => l.d).sort();
@@ -18546,16 +18545,16 @@ ${xo}
     return { r: { from, to, open, dep: R2.dep, wd: R2.wd, fee: R2.fee, exp: open + R2.dep - R2.wd - R2.fee, nd: R2.nd, nw: R2.nw, agreed: null, hd: heldAt(to, 9e15), side: MZ.side, dv: MZ.dv === "sum" ? "sum" : "" }, items: MZ.dv === "sum" ? [] : items };
   }
   function startRow(rg) {
-    if (!rg) return stBarRows(9);
+    if (!rg) return ASC ? stBarRows(9, false, "st") : stBarRows(9);
     const b = mzOpen();
     return `<tr class="startr"><td class="c1">↩</td><td colspan="6">${rg ? MZ.si != null ? `📌 رصيد أول المدة (الباقي من مطابقة ${dmy(MZ.from)})` : `الرصيد قبل يوم ${dmy(MZ.from)}` : `بنبدأ من الرقم اللي اتفقنا عليه مع مصطفى يوم ${dmy(SV.cutDate)}`}</td><td class="num"><span class="n bal">${fmt(b)}</span></td><td></td></tr>`;
   }
-  function stBarRows(cols, isBk) {
+  function stBarRows(cols, isBk, part) {
     const v = ST[ST.length - 1];
     const bk = isBk || cols === 8;
     const st = `<tr class="startr"><td class="c1">↩</td><td colspan="${cols - 3}">بنبدأ من الرقم اللي اتفقنا عليه مع مصطفى</td><td class="num${bk ? " fit" : ""}"><span class="n bal">${fmt(SV.start)}</span></td><td></td></tr>`;
-    const bar = `<tr class="setr"><td colspan="${cols}">✅ سجّلنا المطابقة لحد هنا مع مصطفى على <b class="n">${fmt(SV.start)}</b> يوم ${dayName(SV.cutDate)} ${dmy(SV.cutDate)} · <button class="chip" data-stb="before">📜 اعرض اللي قبلها</button>${v ? `<button class="chip" data-stb="undo">↩️ رجّع الحركات للمراجعة</button>` : ""}</td></tr>`;
-    return ASC ? bar + st : st + bar;
+    const bar = `<tr class="setr"><td colspan="${cols}">✅ ${part === "bar" ? "آخر مطابقة سجّلناها مع مصطفى" : "سجّلنا المطابقة لحد هنا مع مصطفى"} على <b class="n">${fmt(SV.start)}</b> يوم ${dayName(SV.cutDate)} ${dmy(SV.cutDate)} · <button class="chip" data-stb="before">📜 اعرض اللي قبلها</button>${v ? `<button class="chip" data-stb="undo">↩️ رجّع الحركات للمراجعة</button>` : ""}</td></tr>`;
+    return part === "st" ? st : part === "bar" ? bar : ASC ? bar + st : st + bar;
   }
   function stUndo() {
     const n = ST.length, v = ST[n - 1], p = ST[n - 2];
@@ -18744,7 +18743,7 @@ ${xo}
       if (e.k) return infRow(e);
       const h = rowHtml(e.l, rg ? -1 : e.i, S, MZ.side ? e._cb : e.bal) + (e === rvLast ? rvCut(e) : "");
       return ASC ? h + (c && e.i === S.A ? cutRow(S) : "") : (c && e.i === S.A ? cutRow(S) : "") + h;
-    }).join("") || `<tr><td colspan="9" class="empty">مفيش حركات في الفترة دي</td></tr>`}${ASC || MZ.side === "out" ? "" : startRow(rg)}</tbody>
+    }).join("") || `<tr><td colspan="9" class="empty">مفيش حركات في الفترة دي</td></tr>`}${ASC && !rg && MZ.side !== "out" ? stBarRows(9, false, "bar") : ""}${ASC || MZ.side === "out" ? "" : startRow(rg)}</tbody>
    <tfoot><tr class="tot"><td></td><td colspan="4">${MZ.side === "in" ? "إجمالي الإيداعات" : MZ.side === "out" ? "إجمالي السحوبات" : "الإجمالي"} · ${(() => {
       const n = DM.filter((e) => vin(e) || vout(e)).length, x = DM.length - n;
       return nH(n) + (x > 0 ? ` <small class="cnt">+ ${x === 1 ? "تحويل خزانة" : x + " تحويلات خزانة"} مش محسوب${x === 1 ? "" : "ة"}</small>` : "");
@@ -26686,6 +26685,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "268": ["✅ «آخر مطابقة سجّلناها مع مصطفى» ومعاها «📜 اعرض اللي قبلها» و«↩️ رجّع الحركات للمراجعة» رجعوا آخر الجدول زي الأول · في اليومية وحساب الشغل"],
     "267": ["💾 بعد «احفظ» في اليومية الصفحة بتفضل مكانها عند التسجيل · الحركة الجديدة بتنوّر في الجدول تحت", "🧹 اتشال سطر «معاينة على نسخة… تجربة» من آخر الصفحة · البرنامج على أرقامك الحقيقية"],
     "266": ["🤝 ملخص مصطفى بقى فلوس الشغل بس: المعادلة والبنوك ومطابقتها", "🔒 ملخص الخاص فيه كل فلوسك: خزنك + رأس مالك عند مصطفى + أرباحك الباقية + ليّا − عليّا = الصافي · وتفصيل رأس المال والأرباح", "🏷 «شركات (Z)» و«أفراد (Z)» من غير كلمة «زد» · واسم المجموعة بقى لازق في أول بنك فيها", "🧹 «داخل وخارج كل بنك»: اتشال التكرار · سطر «النوع» واحد · و«عرض» فيه الملاحظات والفاضية بس"],
     "265": ["📶 لما النت يرجع وفيه أرقام جديدة: الصفحة بتفضل مكانها ومش بتتهز (كانت بتفتح فوق وبعدين تنط)", "📋 الملخص اتقسم اتنين: «🤝 ملخص مصطفى» و«🔒 ملخص الخاص» · كل واحد لوحده وزرارين فوق تنقل بينهم", "🤝 ملخص مصطفى: أول المدة + داخل − خارج − عمولات = المتاح للشغل · البنوك ومطابقة كل بنك · حساب رأس المال · الأرباح راحت فين", "🔒 ملخص الخاص: خزني + ليّا − عليّا = الصافي · خزنك · حركة المدة · اللي لسه ما اترحّلش"],
