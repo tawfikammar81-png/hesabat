@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "270", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "271", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -72,7 +72,7 @@
    TYPE Cairo، أرقام بعرض ثابت
    LAYOUT شريط علوي، 3 أرقام، سطور الإدخال، الدفتر بعرض الشاشة، شريط مطابقة ثابت تحت */
 :root{color-scheme:light dark;
---bg:light-dark(#f4eee2,#0e1424);--card:light-dark(#fffdf8,#172036);--ink:light-dark(#141c2e,#eef1f7);--mut:light-dark(#5b6476,#a7b0c2);
+--bg:light-dark(#eae2d0,#0e1424);--card:light-dark(#f4efe3,#172036);--ink:light-dark(#141c2e,#eef1f7);--mut:light-dark(#5b6476,#a7b0c2);
 --line:light-dark(#e4dac4,#2a3550);--rowln:light-dark(#d8ccb0,#3a4766);--navy:#1a2744;--thb:light-dark(#f4eee1,#1d2840);--thl:light-dark(#1a2744,#cfb46a);--grid:light-dark(var(--grid),#2a3550);--alt:light-dark(#f8f3e6,#19223a);--gold:#d4a245;--goldS:light-dark(#fbf1da,#2e2a1c);--inp:light-dark(#fff,#0f1729);
 --in:light-dark(#137a49,#4fd08e);--out:light-dark(#b3261e,#ff7b72);--tr:light-dark(#1f5fb0,#7cb2ff);--sel:light-dark(#fff3cf,#3a3220);--hov:light-dark(#faf5ea,#1c2740);--warn:light-dark(#fff1e0,#3a2a14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -291,10 +291,10 @@ td{padding:11px 12px;border-bottom:1px solid var(--grid);border-inline-start:1px
 tr>:first-child{border-inline-start:0}
 :where(tbody tr:nth-child(even))>td{background:var(--alt)}
 .book th{background:var(--navy);color:#fff;border-bottom-color:#2b3a5e;border-inline-start-color:#2b3a5e}
-.book :where(tbody tr:nth-child(even))>td{background:light-dark(#f7f8fa,#1a2438)}
+.book :where(tbody tr:nth-child(even))>td{background:var(--alt)}
 .fit{width:1%;white-space:nowrap}
 .num{text-align:right}
-tr.day td{background:light-dark(#eef0f5,#1c2438);font-weight:900;font-size:var(--fs-m);padding:6px 12px;border-bottom:1px solid var(--grid);text-align:center;color:var(--thl)}tr.hidgrp td{background:light-dark(#f1f4fb,#1a2236);color:#3d5a99;font-weight:800;text-align:center;font-size:var(--fs-m)}
+tr.day td{background:light-dark(color-mix(in srgb,var(--line) 55%,var(--card)),#1c2438);font-weight:900;font-size:var(--fs-m);padding:6px 12px;border-bottom:1px solid var(--grid);text-align:center;color:var(--thl)}tr.hidgrp td{background:light-dark(#f1f4fb,#1a2236);color:#3d5a99;font-weight:800;text-align:center;font-size:var(--fs-m)}
 tr.day .dt{display:inline-flex;gap:8px;align-items:baseline;justify-content:center}
 
 tr.mv{cursor:pointer}
@@ -26228,15 +26228,15 @@ ${xo}
     }, 60);
   }, true);
   const THEMES = [
-    ["navy", "كحلي ودهبي", "الأساسي", { navy: "#1a2744", gold: "#d4a245", goldS: "#fbf1da", bg: "#f4eee2", card: "#fffdf8", line: "#e4dac4", rowln: "#d8ccb0", thb: "#f4eee1", thl: "#1a2744", grid: "#e0d3b4", alt: "#f8f3e6", sel: "#fff3cf", hov: "#faf5ea" }],
-    ["cars", "كحلي في دهبي", "زي برنامج المعرض", { navy: "#14213d", gold: "#f0a21a", goldS: "#fdecc4", bg: "#f2ede3", card: "#fffdf9", line: "#e2d8c4", rowln: "#d4c8ae", thb: "#f7f2e8", thl: "#14213d", grid: "#e2d8c4", alt: "#faf6ee", sel: "#fdecc4", hov: "#f6f0e4", inp: "#fbf8f2" }],
-    ["blue", "أزرق فاتح", "مودرن ونضيف", { navy: "#1f4e8c", gold: "#f0a500", goldS: "#fdf3d8", bg: "#edf2f8", card: "#ffffff", line: "#d7e0ec", rowln: "#c6d3e4", thb: "#e9f0f8", thl: "#1f4e8c", grid: "#d0dbea", alt: "#f5f8fc", sel: "#fff4d2", hov: "#f1f6fc" }],
-    ["green", "أخضر زيتي", "هادي على العين", { navy: "#1d4a35", gold: "#c9a646", goldS: "#f5efd6", bg: "#eff1e8", card: "#fdfdf8", line: "#dde1cf", rowln: "#ccd3ba", thb: "#ebefe2", thl: "#1d4a35", grid: "#d4dbc3", alt: "#f6f7ef", sel: "#f4efcf", hov: "#f4f6ec" }],
-    ["gray", "رمادي فحمي", "رسمي وهادي", { navy: "#2c3038", gold: "#c8963e", goldS: "#f5ecd6", bg: "#f1f1ef", card: "#fcfcfb", line: "#dfdfdb", rowln: "#cfcfca", thb: "#ececea", thl: "#2c3038", grid: "#d7d7d2", alt: "#f7f7f5", sel: "#f6edcf", hov: "#f5f5f3" }],
-    ["wine", "عنابي", "دافي وفخم", { navy: "#5b1f2c", gold: "#c9a24a", goldS: "#f8edd5", bg: "#f6efea", card: "#fffaf6", line: "#e8d8ce", rowln: "#dbc5b7", thb: "#f3e8e0", thl: "#5b1f2c", grid: "#e3cfc3", alt: "#faf3ee", sel: "#fbefd2", hov: "#fbf4ef" }],
-    ["orange", "برتقالي", "دافي وواضح", { navy: "#9a3412", gold: "#f59e0b", goldS: "#fdecd2", bg: "#f8f1ea", card: "#fffcf8", line: "#ead8c6", rowln: "#dcc2a8", thb: "#f6e9dc", thl: "#9a3412", grid: "#e4cdb5", alt: "#fbf5ef", sel: "#fdefcf", hov: "#fcf6f0" }],
-    ["silver", "رصاصي فاتح", "نضيف ومريح", { navy: "#4b5563", gold: "#e0a526", goldS: "#fbf0d6", bg: "#f1f2f4", card: "#ffffff", line: "#dcdfe4", rowln: "#c9cdd4", thb: "#eceef1", thl: "#374151", grid: "#d3d7dd", alt: "#f7f8f9", sel: "#fdf1d0", hov: "#f4f5f7" }],
-    ["teal", "تركوازي", "هادي ومنعش", { navy: "#0f5e63", gold: "#e3a83b", goldS: "#f8eed6", bg: "#ecf3f2", card: "#fcfefe", line: "#d3e2e0", rowln: "#bfd3d0", thb: "#e6f0ef", thl: "#0f5e63", grid: "#c9dbd8", alt: "#f4f9f8", sel: "#f7eecf", hov: "#f0f7f6" }],
+    ["navy", "كحلي ودهبي", "الأساسي", { navy: "#1a2744", gold: "#d4a245", goldS: "#fbf1da", bg: "#eae2d0", card: "#f4efe3", line: "#e4dac4", rowln: "#d8ccb0", thb: "#f0e9da", thl: "#1a2744", grid: "#e0d3b4", alt: "#ede5d4", sel: "#fff3cf", hov: "#ebe2d0", inp: "#fffdf8" }],
+    ["cars", "كحلي في دهبي", "زي برنامج المعرض", { navy: "#14213d", gold: "#f0a21a", goldS: "#fdecc4", bg: "#e8e0d0", card: "#f3eee4", line: "#e2d8c4", rowln: "#d4c8ae", thb: "#f2ecdf", thl: "#14213d", grid: "#e2d8c4", alt: "#ebe4d5", sel: "#fdecc4", hov: "#e9e1d1", inp: "#fbf8f2" }],
+    ["blue", "أزرق فاتح", "مودرن ونضيف", { navy: "#1f4e8c", gold: "#f0a500", goldS: "#fdf3d8", bg: "#e0e7f1", card: "#eff3f7", line: "#d7e0ec", rowln: "#c6d3e4", thb: "#e4ecf5", thl: "#1f4e8c", grid: "#d0dbea", alt: "#e3eaf3", sel: "#fff4d2", hov: "#e0e8f1", inp: "#ffffff" }],
+    ["green", "أخضر زيتي", "هادي على العين", { navy: "#1d4a35", gold: "#c9a646", goldS: "#f5efd6", bg: "#e4e7d9", card: "#f0f2e8", line: "#dde1cf", rowln: "#ccd3ba", thb: "#e8ecdd", thl: "#1d4a35", grid: "#d4dbc3", alt: "#e7eadd", sel: "#f4efcf", hov: "#e4e8da", inp: "#fdfdf8" }],
+    ["gray", "رمادي فحمي", "رسمي وهادي", { navy: "#2c3038", gold: "#c8963e", goldS: "#f5ecd6", bg: "#e6e6e3", card: "#f0f0ee", line: "#dfdfdb", rowln: "#cfcfca", thb: "#e9e9e6", thl: "#2c3038", grid: "#d7d7d2", alt: "#e9e9e6", sel: "#f6edcf", hov: "#e6e6e3", inp: "#fcfcfb" }],
+    ["wine", "عنابي", "دافي وفخم", { navy: "#5b1f2c", gold: "#c9a24a", goldS: "#f8edd5", bg: "#eee1d9", card: "#f6ece6", line: "#e8d8ce", rowln: "#dbc5b7", thb: "#f0e4dc", thl: "#5b1f2c", grid: "#e3cfc3", alt: "#f0e5dd", sel: "#fbefd2", hov: "#eee2d9", inp: "#fffaf6" }],
+    ["orange", "برتقالي", "دافي وواضح", { navy: "#9a3412", gold: "#f59e0b", goldS: "#fdecd2", bg: "#f0e2d4", card: "#f7eee4", line: "#ead8c6", rowln: "#dcc2a8", thb: "#f3e5d6", thl: "#9a3412", grid: "#e4cdb5", alt: "#f2e6da", sel: "#fdefcf", hov: "#f0e2d5", inp: "#fffcf8" }],
+    ["silver", "رصاصي فاتح", "نضيف ومريح", { navy: "#4b5563", gold: "#e0a526", goldS: "#fbf0d6", bg: "#e4e7ea", card: "#f1f2f4", line: "#dcdfe4", rowln: "#c9cdd4", thb: "#e8eaee", thl: "#374151", grid: "#d3d7dd", alt: "#e8e9ed", sel: "#fdf1d0", hov: "#e5e6eb", inp: "#ffffff" }],
+    ["teal", "تركوازي", "هادي ومنعش", { navy: "#0f5e63", gold: "#e3a83b", goldS: "#f8eed6", bg: "#dde9e7", card: "#ecf3f2", line: "#d3e2e0", rowln: "#bfd3d0", thb: "#e1eceb", thl: "#0f5e63", grid: "#c9dbd8", alt: "#e1ebea", sel: "#f7eecf", hov: "#dee9e8", inp: "#fcfefe" }],
     ["dark", "ليلي", "للسهر · خلفية غامقة", null],
     ["graphite", "ليلي برتقالي", "غامق من غير زرقة", { navy: "#111214", gold: "#f28c28", goldS: "#3a2614", bg: "#17181a", card: "#222326", line: "#36383c", rowln: "#45484d", thb: "#1d1e21", thl: "#f5a04a", grid: "#36383c", alt: "#1c1d20", inp: "#131416", sel: "#3a2a18", hov: "#28292d" }, 1],
     ["slate", "ليلي أردوازي", "غامق بلمسة سماوي", { navy: "#0b1222", gold: "#38bdf8", goldS: "#10324a", bg: "#0f172a", card: "#1e293b", line: "#334155", rowln: "#475569", thb: "#172033", thl: "#7dd3fc", grid: "#334155", alt: "#172033", inp: "#0b1222", sel: "#123247", hov: "#243247" }, 1]
@@ -26873,6 +26873,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "271": ["🎨 أرضية دافية زي برنامج المعرض: الكروت والسطور بيج فاتح بدل الأبيض · أريح للعين", "📅 عنوان كل يوم في اليومية بقى بيج بدل الرمادي", "✍️ خانات الكتابة فاضلة فاتحة عشان تقرا اللي بتكتبه"],
     "270": ["✓ لما تعلّم على حركة الصفحة ما بتتحركش · السطر بيفضل مكانه", "🟩 اللي اتعلّم عليه لونه أخضر وعلامته واضحة · في البرنامج كله", "📍 «وقفت هنا» على آخر سطر علّمت عليه · عشان لو اتشغلت ترجع تكمّل منه", "⭕ «اللي ما اتعلّمش» في الفلاتر · اليومية وحساب الشغل وكشف البنك", "🟨 زرار «✓ الكل» فوق الجدول بقى دهبي وباين", "✍️ خانات التسجيل ما بتطلعش لفوق وانت بتكتب", "🔎 البحث في حساب الشغل بيطلّع البنوك زي اليومية", "🏦 داخل وخارج كل بنك: البنوك ورا زرار واحد «🏦 البنك» بيفتح تحته", "🖨 معاينة الطباعة من غير خيال ورا الورقة", "🔎 الكتابة على اللاب درجة أصغر (عادي) · وتقدر ترجّعها «كبير» من الأدوات ← الألوان وحجم الخط"],
     "269": ["🖥 البرنامج اللي على اللاب بيفتح بعرض الشاشة كلها على طول · حتى لو الشباك كان اتصغّر قبل كده"],
     "268": ["✅ «آخر مطابقة سجّلناها مع مصطفى» ومعاها «📜 اعرض اللي قبلها» و«↩️ رجّع الحركات للمراجعة» رجعوا آخر الجدول زي الأول · في اليومية وحساب الشغل"],
