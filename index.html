@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "273", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "274", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -1889,6 +1889,11 @@ tbody.vdz .vdh td,tr.vdz.vdh td{background:light-dark(#fdecea,#3a1a1a);color:var
 <style>/* ===== 📱 248: شاشة الآيفون ===== */
 @media (max-width:760px){#pwGate{overflow-y:auto;place-items:start center;padding:70px 0 28px}.pwbox{padding:26px 18px 22px!important}}
 .rlstop{position:fixed;z-index:9000;top:70px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--goldS);border:2px solid var(--gold);border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px #0003;max-width:92vw;font-size:var(--fs-m)}.rlstop .btn{height:44px;padding:0 16px;flex:none}
+html.phone .prvw .prbar{flex-wrap:wrap!important;gap:6px!important;padding:8px 10px!important;height:auto!important}
+html.phone .prvw .prbar>b{flex:1 1 auto;font-size:16px!important;white-space:nowrap}html.phone .prvw .prbar>span[style]{display:none}html.phone .prvw #prOr{display:none}
+html.phone .prvw #prX{order:-1;flex:none;height:44px;font-size:15px;padding:0 14px}html.phone .prvw .prbar>b{order:-2}
+html.phone .prvw .prsnd{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%}html.phone .prvw .prsnd .abtn{height:44px!important;min-width:0!important;font-size:14px!important;padding:0 4px!important;white-space:nowrap}html.phone .prvw .prsnd .wa0{display:none!important}
+html.phone .prvw .prpg{padding:10px 6px!important}html.phone .prvw .prpg img{width:100%!important;height:auto!important;max-width:none!important;margin:0 auto 14px!important}
 #ph{display:none}
 html.phone{min-width:0!important;overflow:hidden}
 html.phone body{overflow:hidden}
@@ -26918,6 +26923,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "274": ["📱 التليفون: في «☰ المزيد» بقى فيه «🤝 ملخص مصطفى» و«🔒 ملخص الخاص» (رأس المال والأرباح والصافي) · نفس ورقة اللاب وتبعتها واتساب أو PDF"],
     "273": ["🛑 لو البرنامج جاله تحديث من الجهاز التاني أكتر من مرتين في دقيقة ونص، ما بيفتحش نفسه من جديد تاني · بيطلّع سطر «🔄 حدّث دلوقتي» وإنت تدوس لما تحب"],
     "272": ["📱 التليفون: زرار خامس تحت «☰ المزيد» فيه حساباتك الخاصة والألوان وحجم الكتابة ونسخة احتياطية", "👆 دوس على أي حركة في التليفون تتفتح تفاصيلها تحتها: التاريخ والنوع والبنك والاسم والمبلغ والعمولة والرصيد بعدها والملحوظة", "📅 في يومية التليفون: سطر واحد للفترة (النهارده، امبارح، آخر ٧ أيام، الشهر ده) والترتيب", "🔎 كتابة التليفون درجة أصغر عشان الشاشة تشيل أكتر · وتقدر تكبّرها من «☰ المزيد»"],
     "271": ["🎨 أرضية دافية زي برنامج المعرض: الكروت والسطور بيج فاتح بدل الأبيض · أريح للعين", "📅 عنوان كل يوم في اليومية بقى بيج بدل الرمادي", "✍️ خانات الكتابة فاضلة فاتحة عشان تقرا اللي بتكتبه"],
@@ -31902,7 +31908,11 @@ ${xo}
       }
       const it = (k, i, n, sub) => `<button type="button" class="phk mo" data-phmo="${k}"><span><b>${i} ${n}</b><small class="mut">${sub}</small></span><span class="go">⬅</span></button>`;
       const P = pvNet();
-      return `<div class="phg">☰ كل حاجة تانية</div>${it("pv", "🔒", "حساباتي الخاصة", P ? `الصافي ${fmt(P.net)}` : "البنوك والناس اللي بره الشغل")}${it("th", "🎨", "الألوان وحجم الكتابة", "زي الأدوات على اللاب")}
+      return `<div class="phg">☰ كل حاجة تانية</div>${it("pv", "🔒", "حساباتي الخاصة", P ? `الصافي ${fmt(P.net)}` : "البنوك والناس اللي بره الشغل")}
+      <div class="phg">📄 الكشوف (نفس ورقة اللاب · تبعتها واتساب أو PDF)</div>
+      <button type="button" class="phk mo" data-phsm="mz"><span><b>🤝 ملخص مصطفى</b><small class="mut">البنوك والمتاح للشغل لحد النهارده</small></span><span class="go">📄</span></button>
+      <button type="button" class="phk mo" data-phsm="pv"><span><b>🔒 ملخص الخاص</b><small class="mut">خزني ورأس مالي وأرباحي والصافي</small></span><span class="go">📄</span></button>
+      <div class="phg">⚙️ الإعدادات</div>${it("th", "🎨", "الألوان وحجم الكتابة", "زي الأدوات على اللاب")}
       <button type="button" class="phk mo" data-phdl="1"><span><b>💾 نزّل نسخة احتياطية</b><small class="mut">ملف فيه كل أرقامك على التليفون</small></span><span class="go">⬇</span></button>
       <p class="phe sm">💡 دوس على أي حركة في اليومية أو كشف البنك تتفتح تفاصيلها تحتها</p>`;
     }
@@ -31964,6 +31974,25 @@ ${xo}
         }
         phFsApply();
         draw(true);
+        return;
+      }
+      if (d.phsm) {
+        try {
+          const o = SM.side, t = SM.t, f = SM.from, tt = SM.to;
+          SM.side = d.phsm;
+          SM.t = "det";
+          SM.from = "";
+          SM.to = "";
+          const P = smOut("P");
+          SM.side = o;
+          SM.t = t;
+          SM.from = f;
+          SM.to = tt;
+          printPages(P);
+        } catch (x) {
+          console.error(x);
+          toast("⚠️ ما عرفتش أطلّع الكشف", null, true);
+        }
         return;
       }
       if (d.phdl) {
