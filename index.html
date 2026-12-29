@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "275", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "276", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -2645,6 +2645,14 @@ const HB = (() => {
       return null;
     }
   }
+  function clHEq(a, b) {
+    a = a || {};
+    b = b || {};
+    const ka = Object.keys(a), kb = Object.keys(b);
+    if (ka.length !== kb.length) return false;
+    for (const k of ka) if (a[k] !== b[k]) return false;
+    return true;
+  }
   function clSub() {
     if (CL.unsub || !CL.meta) return;
     try {
@@ -2659,7 +2667,7 @@ const HB = (() => {
           clPull();
           return;
         }
-        if (clJ(m.h) === clJ(CL.bh)) return;
+        if (clHEq(m.h, CL.bh)) return;
         CL.pend = m;
         clPull();
       }, (e) => {
@@ -2691,6 +2699,22 @@ const HB = (() => {
       try {
         CL.lastChg = [...Object.keys(H).filter((id) => kh[id] !== H[id]), ...Object.keys(kh).filter((id) => !(id in H)).map((id) => "−" + id)];
       } catch (e) {
+      }
+      if (!CL.empty && !CL.tgt && CL.lastChg && !CL.lastChg.length && Object.keys(CL.base || {}).length) {
+        CL.remAt = m.at || 0;
+        CL.remDev = m.dev || "";
+        CL.off = false;
+        CL.bh = H;
+        try {
+          const L02 = snapFn ? clJ(clSnap(snapFn())) : "", B = clJ(clJoin(CL.base).S);
+          if (L02 && L02 !== B) {
+            CL.dirty = true;
+            clSoon(1500);
+          }
+        } catch (e) {
+        }
+        clStat("ok");
+        return;
       }
       for (const id of Object.keys(H)) {
         if (kh[id] === H[id] && R[id]) continue;
@@ -2859,7 +2883,7 @@ const HB = (() => {
               CL.empty = false;
               CL.remAt = m.data().at || CL.remAt || 0;
               CL.remDev = m.data().dev || "";
-              if (clJ(m.data().h) !== clJ(CL.bh)) {
+              if (!clHEq(m.data().h, CL.bh)) {
                 CL.pend = m.data();
                 await clPull();
               }
@@ -2883,7 +2907,7 @@ const HB = (() => {
         try {
           const m = await clW(() => CL.meta.get());
           CL.off = false;
-          if (m.exists && m.data() && clJ(m.data().h) !== clJ(CL.bh)) {
+          if (m.exists && m.data() && !clHEq(m.data().h, CL.bh)) {
             CL.pend = m.data();
             await clPull();
           } else clStat("ok");
@@ -26927,6 +26951,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "276": ["🛠 اتصلح سبب إن البرنامج كان بيقفل ويفتح نفسه: كان بيفتكر إن فيه تحديث جاي وهو مفيش حاجة اتغيرت"],
     "275": ["📱 دايرة المطابقة في صفحة مصطفى على التليفون بقت أصغر", "🔎 سطر «حدّث دلوقتي» بيكتب تحته اللي اتغيّر من الجهاز التاني · صوّره وابعته"],
     "274": ["📱 التليفون: في «☰ المزيد» بقى فيه «🤝 ملخص مصطفى» و«🔒 ملخص الخاص» (رأس المال والأرباح والصافي) · نفس ورقة اللاب وتبعتها واتساب أو PDF"],
     "273": ["🛑 لو البرنامج جاله تحديث من الجهاز التاني أكتر من مرتين في دقيقة ونص، ما بيفتحش نفسه من جديد تاني · بيطلّع سطر «🔄 حدّث دلوقتي» وإنت تدوس لما تحب"],
