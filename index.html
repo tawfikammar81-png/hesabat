@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=e63363ce"></script><script src="web.js?v=e63363ce"></script><script>window.__HBVER = { n: "280", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=e63363ce"></script><script src="web.js?v=e63363ce"></script><script>window.__HBVER = { n: "281", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -863,6 +863,7 @@ html.unf-mz #mzList tr.rv.ok{display:none}html.unf-ks #ksv tr:has(> td > .ck.on)
 #rows input,#rows .tyi{font-size:19px!important}#rows .c-d input{font-size:16px!important}#rows tr>td:nth-child(6) input,#rows input[placeholder="المبلغ"]{font-size:21px!important}
 .tools:not(.dopen) .tbgx,.tools:not(.dopen) .trow.tbs,.tools:not(.dopen) #ksDrw{display:none!important}.tdrwb{border:2px solid var(--line);font-weight:800}.tools.dopen .tdrwb{background:var(--goldS);border-color:var(--gold);color:#7a5a12}
 #tb .ck,#mzList .ck2,.mzlistc .ck2,#ksv .ck{width:30px!important;height:30px!important;min-height:0!important;font-size:17px!important;border-width:2px!important}#tb .ck.on,#mzList .ck2.on,.mzlistc .ck2.on,#ksv .ck.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--in) 30%,transparent)}
+html.tight .book td,html.tight .mzlistc td,html.tight #ksv td{white-space:normal!important;overflow-wrap:anywhere}html.tight .book td,html.tight .book th{padding-inline:6px!important}
 .hck{min-width:40px;height:34px;border-radius:var(--r999);border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:var(--fs-s);cursor:pointer;padding:0 8px;white-space:nowrap}.hck.on{background:var(--in);border-color:var(--in)}.hck:hover{background:var(--goldS)}.hck.on:hover{background:#b3261e;border-color:#b3261e}
 .mzlistc tr.cutl td{background:var(--navy);color:#fff;font-size:14px;font-weight:800;text-align:center;padding:3px 10px;line-height:1.3;border-block:1.5px solid var(--gold)}.mzlistc tr.cutl td b.n{color:#ffd76a;font-size:16px;font-weight:900;padding:0 6px}
 .mzlistc .empty{font-size:var(--fs-l);font-weight:800;color:var(--mut);text-align:center;padding:26px}
@@ -11461,6 +11462,41 @@ function APP(DATA, FIRST) {
     };
     requestAnimationFrame(() => fix(20));
   }, true);
+  function wideFix() {
+    const d = document.documentElement, over = () => d.scrollWidth - innerWidth > 4;
+    if (!over()) {
+      return;
+    }
+    d.classList.add("tight");
+    if (!over()) return;
+    let worst = null, wv = 0;
+    for (const el of document.body.querySelectorAll("*")) {
+      if (!el.offsetParent && getComputedStyle(el).position !== "fixed") continue;
+      const r = el.getBoundingClientRect();
+      const o = Math.max(0, -r.left, r.right - innerWidth);
+      if (o > 4 && r.width > 0 && r.width <= d.scrollWidth && o >= wv) {
+        wv = o;
+        worst = el;
+      }
+    }
+    if (!worst || document.getElementById("wideWhy")) return;
+    const nm = (worst.id ? "#" + worst.id : "") + "." + String(worst.className || "").split(" ").slice(0, 2).join(".");
+    const tx = (worst.innerText || "").replace(/\s+/g, " ").slice(0, 40);
+    const w = document.createElement("div");
+    w.id = "wideWhy";
+    w.className = "rlstop";
+    w.innerHTML = `<b>📏 فيه حاجة طالعة أعرض من الشاشة بـ ${Math.round(wv)} · صوّر السطر ده وابعته<small class="rlwhy">${(worst.tagName + nm + " · " + innerWidth + "/" + d.scrollWidth + " · " + tx).replace(/[<>&]/g, "")}</small></b><button type="button" class="btn gh">✕</button>`;
+    document.body.appendChild(w);
+    w.querySelector(".gh").onclick = () => w.remove();
+  }
+  let WFT = null;
+  const wideSoon = () => {
+    clearTimeout(WFT);
+    WFT = setTimeout(wideFix, 700);
+  };
+  addEventListener("resize", wideSoon);
+  addEventListener("load", wideSoon);
+  new MutationObserver(wideSoon).observe(document.documentElement, { childList: true, subtree: true });
   function unfChip(v) {
     const on = v === "main" ? onlyUn : document.documentElement.classList.contains("unf-" + v);
     let left = "";
@@ -27044,6 +27080,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "281": ["📏 لو حاجة في الجدول طالعة أعرض من الشاشة، الكلام الطويل بيتلف في سطرين بدل ما الصفحة تتقطع يمين أو شمال"],
     "280": ["🛠 الصفحة بقت على قد الشاشة بالظبط مهما كان عرضها · ما بقاش فيه حتة مقطوعة يمين أو شمال"],
     "279": ["🛠 الصفحة بقت على قد الشباك دايمًا: ما بقتش بتطلع أعرض منه وتتحرك ناحية «⋯ أوامر» لما تدوس على حركة", "🪟 تكبير الشباك أول ما البرنامج يفتح بقى مرة واحدة بس · عشان الشاشة ما تترعشش ولا تصغر لوحدها"],
     "278": ["⏭ لما تعلّم ✓ على حركة، اللي بعدها بتيجي مكانها على طول · لو ماشي لتحت بتنزل ولو ماشي لفوق بتطلع", "⚪ دايرة ✓ أصغر شوية في اليومية وحساب الشغل وكشف البنك", "⭕ زرار «اللي ما اتعلّمش» بيقول فاضل كام"],
