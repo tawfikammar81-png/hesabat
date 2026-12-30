@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "276", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "277", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -860,6 +860,8 @@ tr:has(> td > .ck.on)>td:first-child,tr:has(> td > .ck2.on)>td:first-child{box-s
 html.unf-mz #mzList tr.rv.ok{display:none}html.unf-ks #ksv tr:has(> td > .ck.on),html.unf-ks #ksv tr.kfee:has(.on){display:none}
 .mzqs{position:fixed;z-index:4000;background:var(--card);border:2px solid var(--gold);border-radius:12px;box-shadow:0 10px 30px #0003;padding:6px;min-width:300px;max-height:60vh;overflow:auto}.mzqs>div{display:flex;justify-content:space-between;gap:14px;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:800;font-size:var(--fs-m)}.mzqs>div.on,.mzqs>div:hover{background:var(--goldS)}.mzqs small{color:var(--mut);font-weight:700}
 .rpbkw{display:flex;align-items:center;gap:10px;margin:6px 0}.rpbkt{height:48px;font-size:var(--fs-m);font-weight:900;padding:0 18px;border:2px solid var(--line)}.rpbkt.on{background:var(--goldS);border-color:var(--gold);color:#7a5a12}
+#rows input,#rows .tyi{font-size:19px!important}#rows .c-d input{font-size:16px!important}#rows tr>td:nth-child(6) input,#rows input[placeholder="المبلغ"]{font-size:21px!important}
+.tools:not(.dopen) .tbgx,.tools:not(.dopen) .trow.tbs,.tools:not(.dopen) #ksDrw{display:none!important}.tdrwb{border:2px solid var(--line);font-weight:800}.tools.dopen .tdrwb{background:var(--goldS);border-color:var(--gold);color:#7a5a12}
 .hck{min-width:40px;height:34px;border-radius:var(--r999);border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:var(--fs-s);cursor:pointer;padding:0 8px;white-space:nowrap}.hck.on{background:var(--in);border-color:var(--in)}.hck:hover{background:var(--goldS)}.hck.on:hover{background:#b3261e;border-color:#b3261e}
 .mzlistc tr.cutl td{background:var(--navy);color:#fff;font-size:14px;font-weight:800;text-align:center;padding:3px 10px;line-height:1.3;border-block:1.5px solid var(--gold)}.mzlistc tr.cutl td b.n{color:#ffd76a;font-size:16px;font-weight:900;padding:0 6px}
 .mzlistc .empty{font-size:var(--fs-l);font-weight:800;color:var(--mut);text-align:center;padding:26px}
@@ -2111,7 +2113,7 @@ html.phone{min-width:0!important;overflow:hidden!important}html.phone body{min-w
       <span class="hidebar" id="bHide"></span>
       <button class="chip ud" id="bUndo" title="بيرجّع آخر حاجة اتعملت (إضافة · تعديل · مسح · نقل)"></button>
       <span class="tbg tbgv"><span class="tbl">👁 عرض:</span><button class="chip ord" id="bOrd"></button><span class="segs dirsg" id="bHideM" role="group" aria-label="داخل وخارج"></span><span class="hdtg" id="bHideH"></span></span>
-      <span class="tbg tbgx"><button type="button" class="chip xrb1 ksdb" id="ksdBtn" aria-expanded="false" aria-controls="ksDrw" title="الكشوف: كشف الحركات · التحويلات · العمولات · مستني الإيصال · تقرير اليوم">📊 الكشوف ⬇</button><button class="chip" id="bLogV" title="سجل التعديلات: كل إضافة وتعديل ومسح ومطابقة · بالقديم والجديد والسبب · وتقدر ترجّع">🕘 السجل</button><span class="morewrap"><button class="chip" id="bMore" aria-haspopup="true">⋯ أكتر</button></span><button type="button" class="pgxb" data-pgx="main" title="شرح الصفحة دي">❓ الصفحة دي إيه؟</button></span>
+      <button type="button" class="chip tdrwb" id="tDrwB" aria-expanded="false" title="الكشوف · السجل · واتساب · اطبع · بي دي إف · صورة · إكسل">📤 ابعت · اطبع · الكشوف ⬇</button><span class="tbg tbgx"><button type="button" class="chip xrb1 ksdb" id="ksdBtn" aria-expanded="false" aria-controls="ksDrw" title="الكشوف: كشف الحركات · التحويلات · العمولات · مستني الإيصال · تقرير اليوم">📊 الكشوف ⬇</button><button class="chip" id="bLogV" title="سجل التعديلات: كل إضافة وتعديل ومسح ومطابقة · بالقديم والجديد والسبب · وتقدر ترجّع">🕘 السجل</button><span class="morewrap"><button class="chip" id="bMore" aria-haspopup="true">⋯ أكتر</button></span><button type="button" class="pgxb" data-pgx="main" title="شرح الصفحة دي">❓ الصفحة دي إيه؟</button></span>
     </div>
     <div class="trow tbs"><span class="tbl">📤 ابعت أو صدّر:</span><span class="pacts domacts" data-domgrp="main"><button class="abtn abwa wa0" aria-hidden="true" tabindex="-1" type="button" data-domact="wa">💬 واتساب</button><button class="abtn abwa" type="button" data-waw="0" title="صورة الكشف بتتنسخ · افتح الواتساب ودوس Ctrl+V">📷 واتساب صورة</button><button class="abtn abwa wat" type="button" data-waw="1" title="الكشف كلام مكتوب · الصقه في الشات">📝 واتساب كلام</button><button class="abtn abpr" type="button" data-domact="pr">🖨 اطبع</button><button class="abtn abim" type="button" data-domact="pdf">📄 بي دي إف</button><button class="abtn abim" type="button" data-domact="img">🖼 صورة</button><button class="abtn abxl" type="button" data-domact="xl">📗 إكسل</button></span></div>
     <div class="trow ksdrw" id="ksDrw" hidden>
@@ -11441,6 +11443,14 @@ function APP(DATA, FIRST) {
     return c && ACC[c] && c !== k ? `<a data-acc="${esc(k)}" class="acch2" title="${esc(ACC[c].n)} ← رصيدها جوه ${esc(ACC[k]?.n || "")}"><span class="ach1">${bic(c)}<b>${esc(ACC[c].n)}</b></span></a>` : accA(k);
   };
   const HK = { tr: ["🙈", "التحويلات", "tc"], rcv: ["🔐", "مستني الإيصال", "hc"], notes: ["📝", "الملاحظات", "nb"] };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("#tDrwB");
+    if (!b) return;
+    const t = b.closest(".tools");
+    const o = t.classList.toggle("dopen");
+    b.setAttribute("aria-expanded", o);
+    b.textContent = o ? "📤 ابعت · اطبع · الكشوف ⬆" : "📤 ابعت · اطبع · الكشوف ⬇";
+  });
   function unfChip(v) {
     const on = v === "main" ? onlyUn : document.documentElement.classList.contains("unf-" + v);
     return `<button type="button" class="chip hdt unfc${on ? " on" : ""}" data-unf="${v}" aria-pressed="${on}" title="${on ? "ظاهر اللي لسه ما اتعلّمش بس · دوس تشوف الكل" : "وريني اللي لسه ما اتعلّمش ✓ بس"}">${on ? "👁 وريني الكل" : "⭕ اللي ما اتعلّمش"}</button>`;
@@ -11725,7 +11735,7 @@ function APP(DATA, FIRST) {
       const who = tr ? `من ${esc(tAn(t))} لـ ${esc(tBn(t))}` : t.ty === "hold" || t.ty === "release" ? `${TN[t.ty]} · الرصيد المجنب` : WP.main;
       const who2 = tr ? t.xo && t.pv && t.pv[0] ? `<span class="xopv">💼 من فلوسك: من ${esc(pvNm(t.pv[0].a))} لـ ${esc(pvNm(t.pv[0].b))}</span>` : "" : WP.sub;
       const tag = t.amh && t.rcv ? "" : WP.badge;
-      h += ((q2) => ASC ? q2.replace("", "") : q2.split("").reverse().join(""))(`<tr class="mv${sel === id ? " sel" : ""}${hpLk(t) ? " hpk" : ""}${l.r === null ? " pre" : ""}${t.spl && SG[t.spl]?.length > 1 ? " part" : ""}${moveId === id ? " moving" : ""}" data-id="${esc(id)}">
+      h += ((q2) => q2.replace("", ""))(`<tr class="mv${sel === id ? " sel" : ""}${hpLk(t) ? " hpk" : ""}${l.r === null ? " pre" : ""}${t.spl && SG[t.spl]?.length > 1 ? " part" : ""}${moveId === id ? " moving" : ""}" data-id="${esc(id)}">
       <td class="fit">${ckBtn(t, `data-ck="${esc(id)}"`)}</td>
       <td class="fit dtc"><b class="n">${dmy(l.d)}</b><small>${dayName(l.d)}</small></td><td class="whc">${noteTri(t, showNotes)}<div class="who1">${who}${tag}${t.ed ? '<span class="tag ed">اتعدلت</span>' : ""}</div>${who2 ? `<div class="who2">${who2}</div>` : ""}${hpStLn(t)}${noteBox(t, showNotes)}${imB(id)}</td>
       <td class="fit">${((P, B) => B ? `<span class="tyst">${P}${B}</span>` : P)(hpLk(t) ? dsState(t).s !== "hd" ? `<span class="ty ty-hold ty-cdp" title="${dsState(t).dt ? "البنك هينزلها يوم " + dmy(dsState(t).dt) : "اكتب تاريخ الحق"}">إيداع تحت التحصيل</span>` : `<span class="ty ty-hold" title="البنك ماسكها · لسه مش متاحة">إيداع متجنب</span>` : `<span class="ty ty-${t.ty}">${t.xo && tr ? "🔄 تحويل خزن من بره" : TN[t.ty] || esc(t.ty)}</span>`, dsBadge(t))}${t.amh && t.rcv ? `<small class="tyrc" title="الإيصال وصل يوم ${dmy(t.rcv)} · اتحسب لمصطفى">🧾 وصل ${dmy(t.rcv).slice(0, 5)}</small>` : ""}${vfBadge(t)}</td>
@@ -18613,7 +18623,7 @@ ${xo}
     const Q = `<tr class="rv${ok ? " ok" : ""}${t.spl ? " sp" : ""}" data-tid="${esc(t.id)}"${i >= 0 ? ` data-i="${i}" tabindex="0"` : ""}><td class="c1">${i >= 0 ? `<button class="ck2${ok ? " on" : ""}" data-ck="${i}" tabindex="-1" aria-label="راجعتها">✓</button>` : `<span class="ck2 ro${ok ? " on" : ""} rvo" title="دوس عشان تعلّم إنك راجعتها">✓</span>`}</td>
    <td class="dt">${dmy(l.d)}<small>${dayName(l.d)}</small></td><td class="whc">${noteTri(t, shN)}${((W2) => `<b class="nm">${W2.main}</b>${W2.sub ? `<small>${W2.sub}</small>` : ""}`)(whoParts(t, TN[t.ty]))} ${tag}${noteBox(t, shN)}</td>
    <td>${l.vir ? '<span class="ty rcv">إيصال</span>' : `<span class="ty ty-${t.ty}">${TN[t.ty] || esc(t.ty)}</span>${vfBadge(t)}`}</td><td class="bkn acc">${!l.vir && t.ty === "transfer" ? trAB(t, (k) => accA(k === t.a ? t.ch || t.a : t.chb || t.b, esc(k === t.a ? tAn(t) || "" : tBn(t) || ""))) : accA(t.ch || t.a, esc(tAn(t) || ""))}</td><td class="num">${v > 0 ? `<span class="n in">${fmt(v)}</span>` : ""}</td><td class="num">${v < 0 ? `<span class="n out">${fmt(-v)}</span>` : ""}</td><td class="num"><span class="n bal">${fmt(f ? bal + f : bal)}</span></td><td class="fit">${i >= 0 ? `<button class="more" data-more="${esc(lid(l))}" aria-label="أوامر">⋯</button>` : t.id && !String(t.id).startsWith("r:") ? `<button class="more" data-more="${esc(t.id)}" aria-label="أوامر" title="عدّل · امسح · ملحوظة">⋯</button>` : ""}</td></tr>${f ? `<tr class="rv kfee"><td class="c1">${i >= 0 ? `<button class="ck2${ok ? " on" : ""}" data-ck="${i}" tabindex="-1" aria-label="راجعتها">✓</button>` : `<span class="ck2 ro${ok ? " on" : ""} rvo">✓</span>`}</td><td class="dt">${dmy(l.d)}<small>${dayName(l.d)}</small></td><td class="whc"><b class="nm">🧾 عمولة على ${esc(TN[t.ty] || "")} ${fmt(-v)}</b></td><td><span class="ty ty-fee">عمولة</span></td><td class="bkn acc">${accA(t.ch || t.a, esc(tAn(t) || ""))}</td><td class="num"></td><td class="num"><span class="n out">${fmt(f)}</span></td><td class="num"><span class="n bal">${fmt(bal)}</span></td><td class="fit">${t.id && !String(t.id).startsWith("r:") ? `<button class="more" data-more="${esc(t.id)}" aria-label="أوامر" title="عدّل · امسح · ملحوظة">⋯</button>` : ""}</td></tr>` : ""}`;
-    return ASC ? Q.replace("", "") : Q.split("").reverse().join("");
+    return Q.replace("", "");
   }
   function rvoOn(id) {
     try {
@@ -19301,18 +19311,30 @@ ${xo}
   }
   function mzQsOpen() {
     mzQsClose();
-    const n = document.querySelector('[data-fq="mz"]');
-    if (!n || document.activeElement !== n) return;
-    const v = n.value.trim(), k = norm(v);
+    const n = document.activeElement;
+    if (!n || !n.matches || !n.matches("[data-fq]")) return;
+    const ns = n.dataset.fq, v = n.value.trim(), k = norm(v);
     if (!k) return;
-    const B = [...document.querySelectorAll("#mzK option")].filter((o) => o.value && (norm(ACC[o.value]?.n || "").includes(k) || String(ACC[o.value]?.no) === k)).slice(0, 8).map((o) => ({ b: o.value, h: `${bic(o.value) || "🏦 "}${esc(ACC[o.value].n)}`, r: (o.textContent.match(/\((\d+)\)\s*$/) || [])[1] }));
+    let B;
+    if (ns === "mz") B = [...document.querySelectorAll("#mzK option")].filter((o) => o.value && (norm(ACC[o.value]?.n || "").includes(k) || String(ACC[o.value]?.no) === k)).map((o) => ({ b: o.value, h: `${bic(o.value) || "🏦 "}${esc(ACC[o.value].n)}`, r: (o.textContent.match(/\((\d+)\)\s*$/) || [])[1] || "" }));
+    else {
+      const pv = ns === "pv" || ns === "cp";
+      B = Object.keys(ACC).filter((a) => {
+        const x = ACC[a];
+        if (!x || x.arch) return false;
+        if (!!x.pv !== pv) return false;
+        const nm = pv ? pvNm(a) : x.n;
+        return norm(nm || "").includes(k);
+      }).map((a) => ({ b: a, full: pv ? pvNm(a) : ACC[a].n, h: `${bic(a) || "🏦 "}${esc(pv ? pvNm(a) : ACC[a].n)}`, r: "" }));
+    }
+    B = B.slice(0, 8);
     if (!B.length) return;
-    const L = [...B.map((x) => ({ ...x, r: x.r ? x.r + " حركة" : "" })), { q: 1, h: `🔎 دوّر على «${esc(v)}» في كل الحركات`, r: "" }];
+    const L = [...B.map((x) => ({ ...x, r: x.r ? x.r + " حركة" : "" })), { q: 1, h: `🔎 دوّر على «${esc(v)}» زي ما هي`, r: "" }];
     MZQI = 0;
     const el = document.createElement("div");
     el.className = "mzqs";
     document.body.appendChild(el);
-    MZQ = { el, L };
+    MZQ = { el, L, ns, n };
     mzQsDraw();
     const r = n.getBoundingClientRect();
     el.style.top = r.bottom + 4 + "px";
@@ -19323,28 +19345,42 @@ ${xo}
     MZQ.el.innerHTML = MZQ.L.map((o, i) => `<div class="${i === MZQI ? "on" : ""}" data-mzqi="${i}"><span>${o.h}</span>${o.r ? `<small>${o.r}</small>` : ""}</div>`).join("");
   }
   function mzQsPick(i) {
-    const o = MZQ && MZQ.L[i];
+    const o = MZQ && MZQ.L[i], ns = MZQ && MZQ.ns;
     mzQsClose();
     if (!o || o.q) return;
-    MZ.k = o.b;
-    MZ.q = "";
-    renderMz();
+    if (ns === "mz") {
+      MZ.k = o.b;
+      MZ.q = "";
+      renderMz();
+      return;
+    }
+    clearTimeout(FQT);
+    const f = FQ[ns];
+    if (f) f(o.full);
+    setTimeout(() => {
+      const n = document.querySelector(`[data-fq="${ns}"]`);
+      if (n) {
+        n.value = o.full;
+        n.focus();
+        n.setSelectionRange(n.value.length, n.value.length);
+      }
+    }, 60);
   }
   function mzQsWire() {
   }
   document.addEventListener("input", (e) => {
-    if (!(e.target.matches && e.target.matches('[data-fq="mz"]'))) return;
+    if (!(e.target.matches && e.target.matches('[data-fq]:not([data-fq="ri"])'))) return;
     clearTimeout(MZQT);
     MZQT = setTimeout(mzQsOpen, 320);
   });
   document.addEventListener("focusout", (e) => {
-    if (e.target.matches && e.target.matches('[data-fq="mz"]')) setTimeout(() => {
-      const n = document.querySelector('[data-fq="mz"]');
-      if (!n || document.activeElement !== n) mzQsClose();
+    if (e.target.matches && e.target.matches("[data-fq]")) setTimeout(() => {
+      const a = document.activeElement;
+      if (!a || !a.matches || !a.matches("[data-fq]")) mzQsClose();
     }, 200);
   });
   window.addEventListener("keydown", (e) => {
-    if (!MZQ || !(e.target.matches && e.target.matches('[data-fq="mz"]'))) return;
+    if (!MZQ || !(e.target.matches && e.target.matches("[data-fq]"))) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       e.stopPropagation();
@@ -20477,7 +20513,7 @@ ${xo}
       const fr = !!(f && o) && (!KSV.ty || KSV.ty === "fee"), mo = fr ? o - f : o, mb = fr ? b + f : b, fx = !!x.feeOnly;
       const q2 = (fx ? "" : `<tr class="${nd ? "newday" : ""}${KSV.hl === t.id ? " hl" : ""}${kOk(t, k) ? " ok" : ""}${x.fl.length ? " flg" : ""}" data-tid="${t.id}" data-d="${t.d}"><td class="fit ckc"><button class="ck${kOk(t, k) ? " on" : ""}" data-kck="${esc(t.id)}" aria-label="طابقتها مع كشف البنك" title="طابقتها مع كشف البنك">✓</button></td><td class="dt">${nd ? `<b class="n">${dmy(t.d)}</b><small>${dayName(t.d)}</small>` : `<span class="n kdr">${dmy(t.d)}</span>`}${((r) => r && r !== t.d ? `<small class="krd" title="اليوم اللي الحركة اتكتبت فيه في البرنامج">📝 اتسجلت ${dmy(r).slice(0, 5)}</small>` : "")(recDay(t))}</td><td class="ds whc">${noteTri(t, SV2.notes)}${via ? `<span class="kvia acc">${accA(via)}</span>` : ""}${desc(t, k)}${flg(x)}</td><td><span class="ty ty-${t.ty}">${esc(TN[t.ty] || t.ty)}</span></td>
       <td class="num">${i ? `<span class="n in">${fmt(i)}</span>` : ""}</td><td class="num">${o ? `<span class="n out">${fmt(mo)}</span>` : ""}</td><td class="num"><span class="n bal${mb < 0 ? " neg" : ""}">${fmt(mb)}</span></td><td class="fit mrc"><button class="more" data-more="${esc(t.id)}" aria-label="أوامر">⋯</button></td></tr>`) + "" + (fr ? `<tr class="kfee"><td class="fit ckc"><button class="ck${kOk(t, k) ? " on" : ""}" data-kck="${esc(t.id)}" aria-label="طابقتها مع كشف البنك" title="طابقتها مع كشف البنك">✓</button></td><td class="dt"><span class="n kdr">${dmy(t.d)}</span></td><td class="ds whc"><b class="nm">🧾 عمولة على ${esc(TN[t.ty] || t.ty)} ${fmt(o - f)}</b></td><td><span class="ty ty-fee">عمولة</span></td><td class="num"></td><td class="num"><span class="n out">${fmt(f)}</span></td><td class="num"><span class="n bal${b < 0 ? " neg" : ""}">${fmt(b)}</span></td><td class="fit mrc"><button class="more" data-more="${esc(t.id)}" aria-label="أوامر">⋯</button></td></tr>` : "");
-      return KSV.ord === "new" ? q2.split("").reverse().join("") : q2.replace("", "");
+      return q2.replace("", "");
     }).join("");
     const PO = [...bm ? [["bm", "bm"]] : [], ["today", "today"], ["month", "month"], ["prev", "prev"], ["y", "y"], ["all", "all"], ["custom", "custom"]];
     const BL = bkOrd(W.filter((x) => solo(x) && !chPar(x) && x !== "a16")), bi = BL.indexOf(k), pv = BL[bi - 1], nx = BL[bi + 1];
@@ -26951,6 +26987,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "277": ["🧾 العمولة بقت تحت حركتها على طول · في «الأقدم فوق» و«الأحدث فوق» · في اليومية وحساب الشغل وكشف البنك", "✍️ الكلام جوه خانات التسجيل أكبر شوية · والمبلغ أكبر", "📤 الكشوف والسجل وسطر «ابعت أو صدّر» بقوا ورا زرار واحد «📤 ابعت · اطبع · الكشوف» · الحركات قربت من التسجيل", "🔎 البحث في كل الصفحات بيطلّع البنوك وانت بتكتب جزء من الاسم (زي «بنك» أو «مصر») · تدوس على البنك يكمّل اسمه"],
     "276": ["🛠 اتصلح سبب إن البرنامج كان بيقفل ويفتح نفسه: كان بيفتكر إن فيه تحديث جاي وهو مفيش حاجة اتغيرت"],
     "275": ["📱 دايرة المطابقة في صفحة مصطفى على التليفون بقت أصغر", "🔎 سطر «حدّث دلوقتي» بيكتب تحته اللي اتغيّر من الجهاز التاني · صوّره وابعته"],
     "274": ["📱 التليفون: في «☰ المزيد» بقى فيه «🤝 ملخص مصطفى» و«🔒 ملخص الخاص» (رأس المال والأرباح والصافي) · نفس ورقة اللاب وتبعتها واتساب أو PDF"],
