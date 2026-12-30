@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "277", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "278", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -862,6 +862,7 @@ html.unf-mz #mzList tr.rv.ok{display:none}html.unf-ks #ksv tr:has(> td > .ck.on)
 .rpbkw{display:flex;align-items:center;gap:10px;margin:6px 0}.rpbkt{height:48px;font-size:var(--fs-m);font-weight:900;padding:0 18px;border:2px solid var(--line)}.rpbkt.on{background:var(--goldS);border-color:var(--gold);color:#7a5a12}
 #rows input,#rows .tyi{font-size:19px!important}#rows .c-d input{font-size:16px!important}#rows tr>td:nth-child(6) input,#rows input[placeholder="المبلغ"]{font-size:21px!important}
 .tools:not(.dopen) .tbgx,.tools:not(.dopen) .trow.tbs,.tools:not(.dopen) #ksDrw{display:none!important}.tdrwb{border:2px solid var(--line);font-weight:800}.tools.dopen .tdrwb{background:var(--goldS);border-color:var(--gold);color:#7a5a12}
+#tb .ck,#mzList .ck2,.mzlistc .ck2,#ksv .ck{width:30px!important;height:30px!important;min-height:0!important;font-size:17px!important;border-width:2px!important}#tb .ck.on,#mzList .ck2.on,.mzlistc .ck2.on,#ksv .ck.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--in) 30%,transparent)}
 .hck{min-width:40px;height:34px;border-radius:var(--r999);border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:var(--fs-s);cursor:pointer;padding:0 8px;white-space:nowrap}.hck.on{background:var(--in);border-color:var(--in)}.hck:hover{background:var(--goldS)}.hck.on:hover{background:#b3261e;border-color:#b3261e}
 .mzlistc tr.cutl td{background:var(--navy);color:#fff;font-size:14px;font-weight:800;text-align:center;padding:3px 10px;line-height:1.3;border-block:1.5px solid var(--gold)}.mzlistc tr.cutl td b.n{color:#ffd76a;font-size:16px;font-weight:900;padding:0 6px}
 .mzlistc .empty{font-size:var(--fs-l);font-weight:800;color:var(--mut);text-align:center;padding:26px}
@@ -11453,7 +11454,15 @@ function APP(DATA, FIRST) {
   });
   function unfChip(v) {
     const on = v === "main" ? onlyUn : document.documentElement.classList.contains("unf-" + v);
-    return `<button type="button" class="chip hdt unfc${on ? " on" : ""}" data-unf="${v}" aria-pressed="${on}" title="${on ? "ظاهر اللي لسه ما اتعلّمش بس · دوس تشوف الكل" : "وريني اللي لسه ما اتعلّمش ✓ بس"}">${on ? "👁 وريني الكل" : "⭕ اللي ما اتعلّمش"}</button>`;
+    let left = "";
+    try {
+      if (v === "main") {
+        const ML = dayLines();
+        left = ML.length - ML.filter(isOk).length;
+      }
+    } catch (x) {
+    }
+    return `<button type="button" class="chip hdt unfc${on ? " on" : ""}" data-unf="${v}" aria-pressed="${on}" title="${on ? "ظاهر اللي لسه ما اتعلّمش بس · دوس تشوف الكل" : "وريني اللي لسه ما اتعلّمش ✓ بس"}">${on ? "👁 وريني الكل" : "⭕ اللي ما اتعلّمش"}${left !== "" ? ` <b class="n">${left}</b>` : ""}</button>`;
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-unf]");
@@ -18234,6 +18243,11 @@ ${xo}
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-ck],[data-ckt],[data-ckr],[data-kck],[data-ckg]");
     CKA.y = b ? (b.closest("tr") || b).getBoundingClientRect().top : null;
+    CKA.next = null;
+    try {
+      if (b) ckNextPick(b);
+    } catch (x) {
+    }
     if (!b) return;
     const tr = b.closest("tr");
     if (!tr) return;
@@ -18253,6 +18267,30 @@ ${xo}
     setTimeout(chk, 0);
     setTimeout(chk, 300);
   }, true);
+  function ckRowSel(tr, host) {
+    const at = tr.hasAttribute("data-tid") ? "data-tid" : tr.hasAttribute("data-id") ? "data-id" : tr.hasAttribute("data-i") ? "data-i" : null;
+    return at ? `#${host.id} tr[${at}="${CSS.escape(tr.getAttribute(at))}"]` : null;
+  }
+  function ckNextPick(b) {
+    const tr = b.closest("tr"), host = tr && tr.closest("#tb,#mzList,#ksv");
+    if (!host || tr.matches(".feerow,.kfee")) return;
+    if (tr.querySelector(".ck.on,.ck2.on")) return;
+    const R2 = [...host.querySelectorAll("tr")].filter((r) => r.offsetParent && !r.matches(".feerow,.kfee") && r.querySelector("button.ck,button.ck2"));
+    const i = R2.indexOf(tr);
+    if (i < 0) return;
+    let dir = null;
+    const ls = CKL[host.id] && document.querySelector(CKL[host.id]);
+    const li = ls ? R2.indexOf(ls) : -1;
+    if (li >= 0 && li !== i) dir = li < i ? 1 : -1;
+    if (dir == null) dir = host.id === "ksv" ? KSV.ord === "new" ? -1 : 1 : ASC ? 1 : -1;
+    for (let j = i + dir; j >= 0 && j < R2.length; j += dir) {
+      if (!R2[j].querySelector(".ck.on,.ck2.on")) {
+        CKA.next = ckRowSel(R2[j], host);
+        CKA.dir = dir;
+        return;
+      }
+    }
+  }
   let CKL = {};
   try {
     CKL = JSON.parse(localStorage.getItem("hb-ckLast") || "{}") || {};
@@ -18272,9 +18310,18 @@ ${xo}
     st.textContent = "@media screen{" + Object.values(CKL).map((q2) => `${q2}>td{border-bottom:3px solid var(--gold)!important}${q2}>td:nth-child(2)::after{content:"📍 وقفت هنا";display:block;width:max-content;margin:3px auto 0;font-size:13px;line-height:1.5;font-weight:900;color:#7a5a12;background:var(--goldS);border:1.5px solid var(--gold);border-radius:999px;padding:0 8px;white-space:nowrap}`).join("") + "}";
   }
   ckLastDraw();
-  function rvSlide(get) {
+  function rvSlide(get0) {
     const y = CKA.y;
     if (y == null) return;
+    const nx = CKA.next;
+    const get = () => {
+      const r = get0();
+      if (nx && r && r.querySelector(".ck.on,.ck2.on")) {
+        const n2 = document.querySelector(nx);
+        if (n2) return n2;
+      }
+      return r;
+    };
     let n = 0, stop = false;
     const st = () => {
       stop = true;
@@ -19436,7 +19483,8 @@ ${xo}
     render();
     renderMz();
     const nowOk = isOk(l);
-    if (!move2 && y0 != null) mzAnchor(i, y0);
+    if (!move2 && nowOk && CKA.next && CKA.y != null) rvSlide(() => document.querySelector(`#mzList [data-i='${i}']`));
+    else if (!move2 && y0 != null) mzAnchor(i, y0);
     const r = $(`#mzList [data-i='${mzFocus}']`);
     if (r) {
       r.focus({ preventScroll: true });
@@ -26987,6 +27035,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "278": ["⏭ لما تعلّم ✓ على حركة، اللي بعدها بتيجي مكانها على طول · لو ماشي لتحت بتنزل ولو ماشي لفوق بتطلع", "⚪ دايرة ✓ أصغر شوية في اليومية وحساب الشغل وكشف البنك", "⭕ زرار «اللي ما اتعلّمش» بيقول فاضل كام"],
     "277": ["🧾 العمولة بقت تحت حركتها على طول · في «الأقدم فوق» و«الأحدث فوق» · في اليومية وحساب الشغل وكشف البنك", "✍️ الكلام جوه خانات التسجيل أكبر شوية · والمبلغ أكبر", "📤 الكشوف والسجل وسطر «ابعت أو صدّر» بقوا ورا زرار واحد «📤 ابعت · اطبع · الكشوف» · الحركات قربت من التسجيل", "🔎 البحث في كل الصفحات بيطلّع البنوك وانت بتكتب جزء من الاسم (زي «بنك» أو «مصر») · تدوس على البنك يكمّل اسمه"],
     "276": ["🛠 اتصلح سبب إن البرنامج كان بيقفل ويفتح نفسه: كان بيفتكر إن فيه تحديث جاي وهو مفيش حاجة اتغيرت"],
     "275": ["📱 دايرة المطابقة في صفحة مصطفى على التليفون بقت أصغر", "🔎 سطر «حدّث دلوقتي» بيكتب تحته اللي اتغيّر من الجهاز التاني · صوّره وابعته"],
