@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=9484f50e"></script><script src="web.js?v=9484f50e"></script><script>window.__HBVER = { n: "278", d: "20/12/2026" };
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2744"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابات البنك"><title>حسابات البنك والشركات</title><script src="fb.js?v=e63363ce"></script><script src="web.js?v=e63363ce"></script><script>window.__HBVER = { n: "279", d: "20/12/2026" };
 </script>
 <meta charset="utf-8">
 <script>function pwBoxHTML() {
@@ -42,13 +42,13 @@
     });
   }
   function fit() {
-    var iw = innerWidth;
-    if (iw > W) set(iw);
+    var iw = Math.max(innerWidth, 1200);
+    if (iw !== W) set(iw);
     var sb = Math.max(0, iw - d.clientWidth);
     if (sb > 30) sb = 17;
     d.style.setProperty("--appmin", W - sb + "px");
   }
-  set(innerWidth || 1366);
+  set(Math.max(innerWidth || 1366, 1200));
   fit();
   addEventListener("resize", fit);
   addEventListener("load", fit);
@@ -11452,6 +11452,15 @@ function APP(DATA, FIRST) {
     b.setAttribute("aria-expanded", o);
     b.textContent = o ? "📤 ابعت · اطبع · الكشوف ⬆" : "📤 ابعت · اطبع · الكشوف ⬇";
   });
+  document.addEventListener("mousedown", (e) => {
+    if (!e.target.closest || !e.target.closest("#tb,#mzList,#ksv")) return;
+    const x = scrollX;
+    const fix = (n) => {
+      if (Math.abs(scrollX - x) > 1) scrollTo(x, scrollY);
+      if (n > 0) requestAnimationFrame(() => fix(n - 1));
+    };
+    requestAnimationFrame(() => fix(20));
+  }, true);
   function unfChip(v) {
     const on = v === "main" ? onlyUn : document.documentElement.classList.contains("unf-" + v);
     let left = "";
@@ -27035,6 +27044,7 @@ ${xo}
     h.appendChild(s);
   })();
   const HB_NEWS = {
+    "279": ["🛠 الصفحة بقت على قد الشباك دايمًا: ما بقتش بتطلع أعرض منه وتتحرك ناحية «⋯ أوامر» لما تدوس على حركة", "🪟 تكبير الشباك أول ما البرنامج يفتح بقى مرة واحدة بس · عشان الشاشة ما تترعشش ولا تصغر لوحدها"],
     "278": ["⏭ لما تعلّم ✓ على حركة، اللي بعدها بتيجي مكانها على طول · لو ماشي لتحت بتنزل ولو ماشي لفوق بتطلع", "⚪ دايرة ✓ أصغر شوية في اليومية وحساب الشغل وكشف البنك", "⭕ زرار «اللي ما اتعلّمش» بيقول فاضل كام"],
     "277": ["🧾 العمولة بقت تحت حركتها على طول · في «الأقدم فوق» و«الأحدث فوق» · في اليومية وحساب الشغل وكشف البنك", "✍️ الكلام جوه خانات التسجيل أكبر شوية · والمبلغ أكبر", "📤 الكشوف والسجل وسطر «ابعت أو صدّر» بقوا ورا زرار واحد «📤 ابعت · اطبع · الكشوف» · الحركات قربت من التسجيل", "🔎 البحث في كل الصفحات بيطلّع البنوك وانت بتكتب جزء من الاسم (زي «بنك» أو «مصر») · تدوس على البنك يكمّل اسمه"],
     "276": ["🛠 اتصلح سبب إن البرنامج كان بيقفل ويفتح نفسه: كان بيفتكر إن فيه تحديث جاي وهو مفيش حاجة اتغيرت"],
